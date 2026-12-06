@@ -123,6 +123,8 @@ const LS = {
   get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } },
   set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
 };
+let botWords = LS.get('botWords',[]); // слова, присланные боту (кэш)
+let botPending = LS.get('botPending',[]);
 let custom  = LS.get('custom',[]);      // [{t,en,ru}]
 let pending = LS.get('pending',[]);     // [{en,ts}] — без перевода, удаляются через сутки
 let known   = new Set(LS.get('known',[]));
@@ -139,7 +141,7 @@ let ALL = [];
 function rebuild(){
   const seen=new Set(); ALL=[];
   for(const [t,en,ru] of BASE){ const w={t,en,ru}; ALL.push(w); seen.add(key(w)+'|'+t) }
-  for(const w of custom){ if(!seen.has(key(w)+'|'+w.t)) ALL.push(w) }
+  for(const w of [...botWords,...custom]){ if(!seen.has(key(w)+'|'+w.t)){ ALL.push({t:w.t,en:w.en,ru:w.ru}); seen.add(key(w)+'|'+w.t) } }
 }
 rebuild();
 const topics = () => { const m=new Map(); for(const w of ALL) m.set(w.t,(m.get(w.t)||0)+1); return m };
@@ -314,6 +316,8 @@ function edit(){
     <div class="list">${pending.map((p,i)=>`<div class="item"><div class="w"><div>${esc(p.en)} <span class="hint">· удалится через ${left(p)}</span></div>
       <input type="text" placeholder="перевод" data-p="${i}"></div><button class="x" data-d="${i}">✕</button></div>`).join('')}</div>
     <button class="btn main" id="sp">Сохранить переводы</button>`:''}
+    ${botPending.length?`<div class="warn">🤖 В боте ждут перевода: <b>${botPending.map(p=>esc(p.en)).join(', ')}</b>. Пришли боту перевод в формате «слово - перевод», иначе через сутки они удалятся.</div>`:''}
+    <div class="hint" style="text-align:left">💡 Слова можно присылать прямо боту в чат — они появятся здесь в теме «Из бота» в течение ~10 минут.</div>
     <h3>Добавить слова</h3>
     <div class="hint" style="text-align:left">Вставь что угодно: каждое слово с новой строки. Подойдёт «apple - яблоко», «apple — яблоко», «apple: яблоко» и даже просто «apple яблоко». Слова без перевода попадут в список выше.</div>
     <textarea id="ta" placeholder="terrible - ужасный&#10;packed забитый&#10;canteen"></textarea>
@@ -359,6 +363,22 @@ function angry(){ const e=['😡','🤬','😠','😤','👿']; let s='';
   fx(s,750); app.classList.add('shake'); setTimeout(()=>app.classList.remove('shake'),450) }
 
 fillTopics(); badge(); render();
+// слова, которые пользователь прислал боту
+(async()=>{
+  const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
+  if(!uid) return;
+  try{
+    const r = await fetch(`data/words/${uid}.json?x=${Date.now()}`,{cache:'no-store'});
+    if(!r.ok) return;
+    const d = await r.json();
+    const before = botWords.length;
+    botWords = d.words||[]; botPending = d.pending||[];
+    LS.set('botWords',botWords); LS.set('botPending',botPending);
+    rebuild(); fillTopics(); badge();
+    if(mode==='edit' || botWords.length!==before) render();
+    if(botWords.length>before) toast(`Из бота: +${botWords.length-before} ${pl(botWords.length-before,'слово','слова','слов')}`);
+  }catch(e){}
+})();
 if(pending.length) setTimeout(()=>{ const m=`У ${pending.length} ${pl(pending.length,'слова','слов','слов')} нет перевода. Впиши его во вкладке «Слова», иначе через сутки они удалятся.`;
   alertMsg(m) },400);
 </script>
