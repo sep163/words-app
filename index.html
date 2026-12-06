@@ -2,46 +2,91 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Слова</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#111);
-  --hint:var(--tg-theme-hint-color,#8a8a8e);--btn:var(--tg-theme-button-color,#2f80ed);
-  --btn-text:var(--tg-theme-button-text-color,#fff);--sec:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --bg:var(--tg-theme-bg-color,#fff);
+  --text:var(--tg-theme-text-color,#111);
+  --hint:var(--tg-theme-hint-color,#8a8a8e);
+  --accent:var(--tg-theme-button-color,#2f80ed);
+  --accent-text:var(--tg-theme-button-text-color,#fff);
+  --sec:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --card:color-mix(in srgb,var(--accent) 9%,var(--bg));
+  --line:color-mix(in srgb,var(--text) 12%,transparent);
+  --green:#34c759;--red:#ff3b30;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;
-  min-height:100vh;display:flex;flex-direction:column;user-select:none}
-.tabs{display:flex;gap:6px;padding:10px;background:var(--sec)}
-.tabs button{flex:1;padding:10px 4px;border:0;border-radius:10px;background:transparent;color:var(--hint);font-size:15px;font-weight:600}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.35 -apple-system,system-ui,"SF Pro Text",Roboto,sans-serif;min-height:var(--tg-viewport-stable-height,100vh);display:flex;flex-direction:column;
+  user-select:none;-webkit-user-select:none;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--sec);padding:10px 12px 8px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:color-mix(in srgb,var(--text) 6%,transparent);border-radius:12px;padding:3px}
+.tabs button{border:0;border-radius:9px;background:transparent;color:var(--hint);font-size:14px;font-weight:600;padding:8px 2px;position:relative}
 .tabs button.on{background:var(--bg);color:var(--text);box-shadow:0 1px 3px #0002}
-main{flex:1;display:flex;flex-direction:column;padding:16px;gap:14px}
-.meta{display:flex;justify-content:space-between;color:var(--hint);font-size:14px}
-.card-wrap{perspective:1000px;flex:none;height:clamp(280px,50vh,440px)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:3px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px}
+.topic{margin-top:8px;display:flex;align-items:center;gap:8px}
+.topic select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;border-radius:10px;padding:9px 30px 9px 12px;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a8e' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color:var(--text);font-family:inherit;font-size:15px;font-weight:600}
+main{flex:1;display:flex;flex-direction:column;padding:12px 16px 16px;gap:12px}
 main>*{flex-shrink:0}
-.card{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--hint);font-size:13px}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+/* card */
+.card-wrap{position:relative;perspective:1200px;flex:1 1 auto!important;min-height:240px;max-height:600px;margin:4px 0}
+.card{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;background:var(--sec);
-  display:flex;text-align:center;padding:20px;overflow:auto;
-  font-size:30px;font-weight:700;word-break:break-word;overflow-wrap:anywhere}
-.face span{margin:auto}
-.face.m{font-size:24px}.face.s{font-size:19px;font-weight:600}.face.xs{font-size:16px;font-weight:600}
-.face.back{transform:rotateY(180deg);background:var(--btn);color:var(--btn-text)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:var(--card);
+  display:flex;flex-direction:column;text-align:center;padding:22px;overflow:auto;border:1px solid var(--line);
+  font-size:30px;font-weight:700;overflow-wrap:anywhere}
+.face .txt{margin:auto}
+.face .tag{position:absolute;top:12px;left:0;right:0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--hint)}
+.face.back{transform:rotateY(180deg);background:var(--accent);color:var(--accent-text);border:0}
+.face.back .tag{color:color-mix(in srgb,var(--accent-text) 70%,transparent)}
+.m{font-size:24px!important}.s{font-size:19px!important;font-weight:600!important}.xs{font-size:16px!important;font-weight:600!important}
 .hint{text-align:center;color:var(--hint);font-size:13px}
 .row{display:flex;gap:10px}
-.row button,.big{flex:1;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;background:var(--sec);color:var(--text)}
-.row .ok{background:#34c759;color:#fff}.row .no{background:#ff3b30;color:#fff}
-.big{background:var(--btn);color:var(--btn-text);width:100%}
-.q{font-size:26px;font-weight:700;text-align:center;padding:20px 8px;overflow-wrap:anywhere}
-.q.s{font-size:19px}
+.btn{flex:1;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:650;background:var(--sec);color:var(--text)}
+.btn.ok{background:var(--green);color:#fff}.btn.no{background:var(--red);color:#fff}
+.btn.main{background:var(--accent);color:var(--accent-text)}
+.btn:active,.opts button:active,.chip:active{transform:scale(.97)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:20px;padding:7px 12px;font-size:14px;color:var(--hint)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+/* quiz */
+.q{font-size:26px;font-weight:700;text-align:center;padding:18px 6px;overflow-wrap:anywhere;min-height:110px;display:flex;align-items:center;justify-content:center}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opts button{padding:15px;border:0;border-radius:12px;background:var(--sec);color:var(--text);font-size:17px;text-align:left}
-.opts button.right{background:#34c759;color:#fff}.opts button.wrong{background:#ff3b30;color:#fff}
-textarea{width:100%;height:42vh;border:1px solid var(--hint);border-radius:12px;padding:12px;font:15px/1.4 inherit;background:var(--bg);color:var(--text);user-select:text}
-.sw{display:flex;align-items:center;gap:8px;color:var(--hint);font-size:14px}
-.done{text-align:center;padding:40px 10px;font-size:20px}
+.opts button{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;text-align:left;overflow-wrap:anywhere;transition:background .15s}
+.opts button.right{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+/* lists */
+.empty{text-align:center;padding:36px 12px;color:var(--hint);font-size:16px}
+.empty b{display:block;font-size:44px;margin-bottom:10px}
+.big{font-size:20px;font-weight:700;text-align:center;color:var(--text)}
+.list{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .w{flex:1;min-width:0}
+.item .w div:first-child{font-weight:600}
+.item .w div:last-child{color:var(--hint);font-size:14px}
+.item .x{border:0;background:transparent;color:var(--hint);font-size:20px;padding:4px 8px}
+.cnt{font-size:12px;color:var(--red);font-weight:700;white-space:nowrap}
+h3{margin:6px 0 0;font-size:15px;color:var(--hint);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.4;background:var(--card);color:var(--text);
+  user-select:text;-webkit-user-select:text;outline:none}
+textarea{height:30vh;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--accent)}
+.item input[type=text]{padding:8px 10px;margin-top:6px;font-size:14px}
+.warn{background:color-mix(in srgb,#ff9500 16%,var(--bg));border:1px solid color-mix(in srgb,#ff9500 45%,transparent);border-radius:14px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:100;
+  animation:tin .2s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+/* fx */
 .fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
 .conf{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(900deg)}}
@@ -52,1206 +97,270 @@ textarea{width:100%;height:42vh;border:1px solid var(--hint);border-radius:12px;
 </style>
 </head>
 <body>
-<div class="tabs">
-  <button data-m="cards" class="on">Карточки</button>
-  <button data-m="quiz">Тест</button>
-  <button data-m="edit">Слова</button>
-</div>
+<header>
+  <div class="tabs">
+    <button data-m="cards" class="on">Карточки</button>
+    <button data-m="quiz">Тест</button>
+    <button data-m="mist">Ошибки</button>
+    <button data-m="edit">Слова</button>
+  </div>
+  <div class="topic" id="topicRow"><select id="topic"></select></div>
+</header>
 <main id="app"></main>
 
 <script>
 const tg = window.Telegram && Telegram.WebApp;
-if (tg){ tg.ready(); tg.expand(); }
+if (tg){ tg.ready(); tg.expand(); try{tg.disableVerticalSwipes()}catch(e){} }
 const haptic = t => { try{ tg.HapticFeedback.notificationOccurred(t) }catch(e){} };
+const tap = () => { try{ tg.HapticFeedback.impactOccurred('light') }catch(e){} };
 
-// Слова по умолчанию (из таблицы Ани). Свои слова: вкладка «Слова» -> вставить -> Сохранить.
-const DEFAULT = `terrible - ужасный
-packed - забитый
-decent - приличный
-set menu - комплексное меню
-outdoor heater - обогреватель
-still - всё-таки
-plenty - много
-to book - бронировать
-in advance - заранее
-canteen - столовая
-to meet - знакомиться
-a Lebanese place - ливанский ресторан
-quite often - довольно часто
-stuff apart from - что-то, отличное от
-to clarify - уточнить
-in the square - на площади
-office party - корпоратив
-to tell the truth - говорить правду
-true - настоящий
-close to the beach - близко
-next to the beach - рядом
-queue - очередь
-It takes me an hour to get to uni. - занимать (время)
-the rest - остальные
-discount - скидка
-It took us ages to decide. - Нам потребовалась “вечность”, чтобы решить.
-almost - почти
-to introduce me (to sb) - представить меня (кому-то)
-if no one else minds - если никто не возражает
-to suit everyone - всем подходит
-to get the order wrong - перепутать заказ
-to put up the prices - поднять цены
-to feel quite ill - чувствую себя приболевшим
-owner - владелец
-What a shame! - Как жаль!
-lamb dish - блюдо из баранины
-strongly flavoured - с ярко выраженным вкусом
-extremely crowded - чрезвычайно многолюдно
-to share - делиться
-main course - основное блюдо
-ham - ветчина
-honestly - честно говоря
-I almost cried. - Я чуть не заплакал.
-the news - новости
-That’s it! - Точно!
-good value - хорошее соотношение цены и качества
-pound - фунт
-fancy - хотеть
-on the high street - на центральной улице
-It is called “Cheese”. - называется
-to arrange a party - организовать вечеринку
-requests - запросы
-work-related - связанный с работой
-grateful - благодарный
-recent - недавний
-staff - персонал
-to confirm - подтверждать
-annual - ежегодный
-confirmation -  подтверждение
-whatever - что угодно
-to be back asap - вернуться как можно быстрее
-ahead of time - раньше времени
-lights - гирлянды
-a day off - выходной
-holiday - отпуск
-to compare - сравнивать
-features - особенности
-high chair - стул для кормления
-facing away from the road - лицом в сторону от дороги
-slightly - слегка
-initial - первоначальный
-if you can make it - сможете ли вы придти
-it is common for people… - это является обычным для людей
-It was freezing. - Было холодно.
-tiny - крошечный
-a rough area - неспокойный район
-surrounded by sth - окруженный чем-то
-field - поле
-to move out - съезжать
-to move away - уезжать
-from the area - из района
-landlord - домовладелец
-to put up the rent - повысить арендную плату
-good condition - хорошее состояние
-lively - оживленный
-a slightly safer neighborhood - немного более безопасный район
-covering - покрытие
-storage - место хранения
-to knock (a building) down - сносить
-to repair - ремонтировать
-to put in central heating - подключить центральное отопление
-the basement - подвал
-to keep sth clean and tidy - поддерживать чистоту и порядок
-to move in with sb - переезжать к кому-то
-to share the cost - делить расходы
-originally -  первоначально
-on the edge of - на окраине
-even more - ещё более
-ended up in a terrible condition - оказалось в ужасном состоянии
-eventually - в конце концов
-a couple of minutes - несколько минут
-quite noisy - довольно шумно
-quiet - тишина
-sidewalk - тротуар
-factory - фабрика
-stairs - лестница
-terraced houses - дома ленточной застройки
-empty - пустой
-lorry - грузовик
-van - фургон
-to redecorate - сделать ремонт
-to relocate - переехать на другое место жительства
-noisy - шумный
-neighbors - соседи
-unsafe - небезопасный
-village - деревня
-fortune - состояние (материальное)
-messy - грязный, беспорядочный
-fair - справедливый
-a spare bed - лишняя/ дополнительная кровать
-shape - форма
-magnificent - величественный
-impressive - впечатляющий
-unique - уникальный
-in the suburbs - в пригороде
-originally - сначала, изначально
-move to the suburbs - переехать жить в пригород
-urban redevelopment - перепланировка города
-presenter - ведущий программы
-make some requests - попросить о чем-то
-a degree in… - степень в области (высшее образование)
-to attract attention - привлекать внимание
-to develop a style - разрабатывать стиль
-new and different ways - новые и непохожие способы
-competition - соревнование, конкуренция
-rarely - редко
-to remain - оставаться
-tower - башня
-tourist attractions - достопримечательности
-at least - как минимум
-curve - кривая, изгиб
-to look at sth - знакомиться с ч-л, изучать ч-л
-though - хотя, однако
-think - thought - думать, считать
-association - ассоциация
-feel - думать
-before long - вскоре
-Beijing - Пекин
-Denmark - Дания
-said - сказал
-a heart attack - инфаркт
-for many years to come - еще долгие-долгие годы
-very few - очень мало
-notice - замечать
-common - распространенный
-dictionary - словарик
-to stay up late - не ложиться спать допоздна
-recently - недавно
-to tidy up - прибраться
-to go out - выходить гулять, развлекаться
-to go on - продолжать
-in a row - подряд
-to get stuck in traffic - застрять в пробке
-it was worth it - оно того стоило
-go out for dinner/ a walk/ a coffee - пойти куда-нибудь поужинать
-to queue to get into a restaurant/ museum/ cafe - встать в очередь, чтобы зайти к-л
-I got talking to some friends online - заболтался
-I could rely on you - полагаться на
-I get on with everyone - найти общий язык
-Can you pass the message on to Jan? - передать дальше
-to hang on - подождать
-Things can't go on like this - продолжать
-I'll pick you up from your hotel - забрать
-to hurry up - торопиться
-to give up - сдаваться
-to bark - лаять
-to expect - ожидать
-quite violent - довольно жестокий
-a night owl - “сова”
-an early bird - “жаворонок”
-broken vows - нарушенные обещания
-vow - обещание, клятва
-to throw a party - устроить праздник
-the other night - на днях, как-то вечером
-afterwards - впоследствии
-right away - немедленно
-to go on sale - поступить в продажу
-to find on my own - найти самостоятельно
-I was dancing for hours - часами
-to get to bed until the morning - до утра
-nearly miss flight back home - чуть не опоздать
-day/ night shift - смена
-evidence - доказательства
-to struggle - бороться
-higher rates of heart disease - более высокие показатели сердечно-сосудистых заболеваний
-to suffer from - страдать от
-heart/brain aging - старение
-at night - ночью
-light - lit - lit - зажигать
-suddenly - внезапно
-a matter of choice - вопрос (личного) выбора
-rather than - вместо того, чтобы
-whether - ли
-compare - сравнивать
-compared to - по сравнению с
-sign - знак, признак
-rush - бежать, торопиться
-obviously - очевидно
-concern - беспокоить
-catch up on sth - “догонять”, наверстывать упущенное
-escape the crowd - сбежать от толпы
-my kind of place - место в моем вкусе
-either way - в любом случае
-rather - скорее
-If it was just up to me - если бы это зависело только от меня
-to be stuck in one place - застрять на одном месте
-run the place - управлять местом
-sunbathe - загорать
-either… or… -  либо, либо
-tower - башня
-on an island - на острове
-He is trekking in the mountains. - ходьба по пересеченной местности
-snow-capped mountains - заснеженные горы
-whereas - а, но
-natural reserve - заповедник
-go backpacking - с рюкзаком
-go on a city break - съездить посмотреть другой город
-i would rather be - я бы предпочел быть
-cabin - каюта
-cottage - коттедж
-guesthouse - гостевой дом
-inn - гостиница
-self-catering flat - квартира с собственной кухней
-journey - путешествие
-round trip - круговой рейс
-package holiday - отпуск “всё включено”
-voyage - путешествие
-ramble - бродить
-trek - путешествие
-ferry - паром
-crossing - переход/переправа
-on foot - пешком
-holiday-maker - отдыхающий
-sightseer - экскурсант
-courier - курьер
-host(ess) - хост
-steward(ess) - стюард
-customs officer - сотрудник таможни
-coach driver - водитель автобуса
-porter - носильщик
-receptionist - администратор
-ticket officer - билетный кассир
-travel agent - турагент
-bus stop - остановка
-bus station - автовокзал
-taxi rank - стоянка такси
-arrivals - прибытие
-departure - отправление
-departure lounge - зал отправления
-harbour - гавань
-abroad - за границей
-overseas - за рубежом
-backpack - рюкзак
-holdall - дорожная сумка
-luggage - багаж
-suitcase - чемодан
-trolley - тележка
-board card/ boarding pass - посадочный талон
-cheques - чеки
-foreign currency - иностранная валюта
-plan an itinerary - спланировать маршрут
-book a holiday/flight - забронировать
-reserve a seat/room - зарезервировать
-depart from - выезжать из
-set off - отправляться
-set out - отправиться в путь
-land in Moscow - приземлиться в Москве
-check in - зарегистрироваться в гостинице
-check out - выезд из гостиницы
-do some/go sightseeing - посмотреть достопримечательности
-pay a bill - оплатить счет
-run out of petrol/money - закончился бензин/деньги
-caravan - дом на колесах
-getting around the problem - обход проблемы, ее решение
-unforeseen outcomes - непредвиденные результаты
-to set up - подготовить
-the main driver - главный фактор
-for decades - на протяжении десятилетий
-to flush out - избавиться от
-to roast the turkey - жарить индейку
-to feast - пировать
-home is equipped - дом оборудован
-to stir up side dishes - приготовление гарниров
-clean-up time - время уборки
-electric/gas stove - плита
-wood stove - дровяная печь
-treated with flame - обработанный пламенем
-to spread - распространять
-to release - освобождать
-compared to - в сравнении с
-evidence - доказательства
-studies have linked - исследования показали
-to raise awareness - повысить осведомленность
-skin irritation - кожное раздражение
-dust - пыль
-trade-off - компромисс
-portable - портативный
-study - исследование
-observe - заметить (= сказать)
-a new perspective on sth - новый взгляд на что-то
-the vast majority of sth - подавляющее большинство
-exposure - подвергаться воздействию чего-то
-to harm health - вредить здоровью
-to conduct experiments - проводить эксперименты
-to get affected - попасть под влияние
-to stay away from - держаться подальше от
-pioneer - первопроходец
-to leave behind - оставить позади
-to perform a task - выполнить задание
-rapidly - быстро
-consistently - последовательно
-pottery - керамика
-multiple - множественный
-to accomplish - выполнить
-to involve - привлекать (во что-то)
-tedious - утомительный
-painstakingly - кропотливо
-a fraction of the time - малая часть времени
-consistency - последовательность
-feasibility of using a computer - целесообразность
-the research relied on breakthroughs - исследование опиралось на научные открытия
-mainstay - главная опора
-to recognize - распознавать
-breed of dog  - порода собаки
-to apply this approach - применить этот подход
-until now - до сих пор
-time-consuming - отнимающий много времени
-to express a decision - выразить решение
-to recruit experts - набрать экспертов
-remarkable - замечательный
-in a relatively short period of time - за относительно короткий промежуток времени
-tens of thousands - десятки тысяч
-outperformed - превзойденный
-to point sth out - указать на
-thereby - тем самым
-trash dump - мусорная свалка
-I fervently /ˈfɜː.vənt.li/ hope - я горячо надеюсь
-to adopt this approach - принять этот подход
-It makes so much sense! - Это имеет большой смысл.
-to explore practical applications - исследовать практическое применение
-usefulness - полезность
-efforts - усилия
-to address an embarrassing issue - решить смущающую проблему
-solely - исключительно
-an array - массив
-to justify - обосновать
-to single out - выделить
-a promising way - многообещающий способ
-to assist - помогать
-applicable - применимый
-to propose - предлагать
-to implement - осуществлять
-to come out of thin air - появиться из ниоткуда
-be stuck with - быть под сильным впечатлением
-sudden insight - внезапное озарение
-accurate - точный
-conscious - сознательный
-be rushed or sloppy - поспешны или небрежны
-The process runs to completion - процесс идет к завершению
-into awareness - в сознании
-breakthrough idea - прорывная идея
-settling for an idea - довольствоваться идеей
-deliberately - намеренно
-fallacy - ошибочно
-to neglect - пренебрегать
-to provide - предоставить
-scrambled image - искаженное изображение
-to press the button - нажать на кнопку
-Overwhelmingly, - подавляющее большинство
-versus - против
-Feeling of anxiety - чувство тревоги
-a soft target date - установленная дата
-the threshold of consciousness - порог сознания
-to lay out - выложить
-genuine - подлинный
-tokens - фишки (герои, которыми ты играешь)
-checkmate - шах и мат
-opponent - противник
-tournament - турнир
-all over the world = worldwide - всемирный
-tile - плитка
-to play all your tiles - сыграть все свои фишки
-to get rid of all your tiles - избавиться от всех фишек
-to roll a dice - бросать кубик
-to move your token along a path - перемещать фишку по траектории
-you’re out - ты проиграл
-take a turn - твоя очередь
-pick a character - выбери персонажа
-move your character - двигай своего персонажа
-to put down - отпустить
-controller - джойстик
-games convention - съезд участников
-to share - делиться с другими
-in-app purchase - покупка в приложении
-to switch from sth to sth - менять с одного на другое
-make better financial sense - финансово выгоднее
-for a special occasion - по особому случаю
-I love hanging out in cafes. - тусить
-on Friday night - вечером в пятницу
-toddler - ребенок от 1 года до 3 лет
-a refreshing change - приятное разнообразие
-play checkers - играть в шашки
-to come down - приехать, припереться
-to acquire points - приобретать очки
-to gain points - набирать очки
-In recent years, there has been a significant increase in the number of high school and university students choosing to pursue degrees in STEM fields – science, technology, engineering, and mathematics – and there are multiple reasons behind this growing trend.
-In recent years, there has been a significant increase in the number of high school and university students choosing to pursue degrees in STEM fields – science, technology, engineering, and mathematics – and there are multiple reasons behind this growing trend.
-To prepare, I'm watching intensive revision videos for each subject – it's a good way to go over the topics quickly. I also write down the key points by hand because it really helps me remember things better.
-By the way, you asked if I started dance classes – honestly, I have no time right now, but I'm trying to at least do some stretching in the mornings.
-Anyway, I hope things are good with you. Let’s Skype sometime and have a catch-up – it’s been far too long since we had a good long chat.
-I have just come back from holiday. I with my friend spent five days in Istanbul – it was so interesting! We were staying in a hotel not far from the city center. The hotel surprised us a bit, it was very small and old, without any service, compared to the hotels in resort towns of Turkey, where I usually went with my family. Despite that, we were happy with the trip, because we walked around all day and only slept in hotel. I really liked that Istanbul consisted of small streets with various stalls. Every day we bought there so delicious freshly squeezed juice! Can you believe that?
-Also, we visited all mosques, I especially enjoyed listening and watching the prayers there – it felt very atmospheric! It was also unusual when five times a day you heard the call to prayer throughout the city. We took a boat trip along the Bosphorus to the Princes Islands. The area there was mountainous, sheep and cows were walking along the road – so colorful!
-I have just come back from holiday. I with my friend spent five days in Istanbul with my friend – it was so interesting! We were stayinged in a hotel not far from the city center. The hotel surprised us a bit, it was very small and old, without any service,; compared to the hotels in the resort towns of Turkey, where I usually went with my family, it was very small and old. Despite that, we were happy with the trip, because we walked around all day and only slept in the hotel. I really liked that Istanbul consisteds of small streets with various stalls. Every day we bought there sosuch delicious freshly squeezed juice there! Can you believe that?
-Also, we visited all the mosques,. I especially enjoyed listening to and watching the prayers there – it felt very atmospheric! It was also unusual when five times a day you heard the call to prayer throughout the city. We took a boat trip along the Bosphorus to the Princes' Islands. The area there was mountainous,; sheep and cows were walking along the road – so colorfuunusual!
-I want to tell you about my first day at work. I started working as administrator at a cottage village. First, my boss showed me houses and what's around. There were 27 houses along the street. Then we went to a separate house for reservations. There he gave me a huge folder with instructions — like what to do in case of a fire. I read it.
-I felt a little uncomfortable and shy on my first day. I tried to remember everything he told me about the houses, and then also a speech for greeting guests and checking them in. At the end of the day he told me to meet the last guest — I was really scared.
-There were also two girls and one guy working with me — two people per shift. One of the girls, who worked there the longest, was rude and closed off. It was hard to talk to her. But the other girl and the guy we were really well. Maybe because we were the same age. We also made a lot of inside jokes together later during working days.
-I want to tell you about my first day at work. I started working as an administrator at a cottage villocal resort and spa plagce. First, my boss showed me hrouses and what's aroundnd the cottages. There were 27 housesof them along the street. Then we went to a separate housplace for reservations. There he gave me a huge folder with instructions — like what to do in case of a fire. I read it.
-I felt a little uncomfortable and shy on my first day. I tried to remember everything he told me about the houscottages, and then I also ahad to memorise the speech for greeting guests and checking them in. At the end of the day he told me to meet the last guest — I was really scared.
-There were also two girls and one guy working with me — two people per shift. One of the girls, who had worked there the longest, was rude and closed off. It was hard to talk tointeract with her. But with the other girl and the guy we weregot on really well. Maybe because we were the same age. We also made a lot of inside jokes together later during working days.
-Following this, begins the production of silk cloth. First, a process starts with a selection a certain number of cocoons. Second, the cocoons are boiled in water. The third stage involves a thread stretch approximately 300 - 900 meters long. Then several threads are twisted together and dyed to form later a weave. (154)
-Following this, begins the production of silk cloth. First, a begins. The process starts with athe selection of a certain number of cocoons. Second, the cocoons are boiled in water. The third stage involves stretching a thread stretch approximately 300 - 900 meters long. Then several threads are twisted together and dyed to form later a weavebe woven later.
-The table illustrates the percentage of consumption in three categories - food and drinks, clothing and footwear, and leisure and education, in five countries in 2002. It is noticeable that most of expenditures are in category of food and drinks, whereas little less in category of clothing and footwear, and the least of leisure and education.
-The table illustrates the percentage of consumption iner spending across three categories -– food and drinks /tobacco, clothing and footwear, and leisure and education, – in five countries in 2002. It is noticeable that most of expenditures are in is in the category of food and drinks, whereas little less in category offollowed by clothing and footwear, and the least ofwith leisure and education receiving the least.
-awful - ужасный
-to save up for sth - накопить на что-то
-neat - аккуратный
-electricity bills - счета за электричество
-be keen on sth - любить что-то
-to train - тренироваться
-to develop a technique - разработать технику
-a long way to go - пройти длинный путь
-do a language exchange - языковой обмен
-skilled - квалифицированный
-make a lot of progress - добиться значительного прогресса
-useless - бесполезный
-to try out - попробовать
-make a bit of challenge - бросить небольшой вызов
-do a lot of damage - нанести небольшой ущерб
-make a mess - устроить беспорядок
-make a speech -  произнести речь
-make a suggestion - сделать предложение
-make arrangements for sth - подготовиться к ч-л
-make a fortune - разбогатеть
-make an effort - приложить усилия
-do research - провести исследование
-do the laundry/ the washing - постирать вещи
-do the washing-up - вымыть посуду
-do your best - сделать все возможное
-main purpose - главная цель
-be completely against sth - полностью против
-spread around - распространиться
-to get back to the basics - вернуться к привычному
-go over sth - повторять
-to have a go at sth - пробовать
-once this course is finished… - когда, как только
-to accept - согласиться
-overnight - мгновенно
-hybrid work models - гибридный формат работы
-a co-working space - коворкинг
-less time-consuming - меньше времени затрачивается
-flute - флейта
-violin  - скрипка
-cello - виолончель
-to win votes in an election - завоевать голоса на выборах
-parenting - воспитание
-What a fix! - вот это проблема!
-be in his/her favour - в пользу
-almost certainly - почти наверняка
-performance-exchanging drugs - допинг
-to be featured - быть представленным на
-to interrupt - прерывать
-founder - основатель
-to expect - ожидать
-flexible working hours - гибкий график работы
-at a particular time - в определенное время
-a practise fire drill - учебная пожарная тревога
-desk - стол рабочий
-formal clothes - официальная одежда
-union member - участник профсоюза
-first aid course - курс оказания первой помощи
-health and safety rules - правила охраны здоровья и безопасности
-take time off - взять отгул
-building site - строительная площадка
-night shifts - ночные смены
-union representative - представитель союза
-strict policy - строгая политика
-casual dress - повседневная одежда
-department store — универмаг
-union member — член профсоюза
-pay rise — повышение зарплаты
-work security — гарантия занятости
-work experience — опыт работы
-sales targets — планы продаж
-health insurance — медицинская страховка
-pension scheme — пенсионная программа
-fashion industry — индустрия моды
-job market — рынок труда
-company car — служебный автомобиль
-lateness policy - политика опозданий
-on the whole - в общем и целом
-work-related issues - рабочие вопросы
-strike - забастовка (рабочих)
-fire/ sack/ dismiss - увольнять
-make sense to do sth - адекватно, разумно ч-л сделать
-have a catch-up - обменяться новостями
-Let’s Facetime sometime. - Давай как-нибудь созвонимся.
-i.e. = that is - то есть
-recognize - ценить
-expand - расширяться
-have a promotion - повышение
-run the whole business - управлять
-struggling - борющийся
-award - награда
-be made redundant - быть сокращенным
-be taken over - быть захваченным (когда одна компания полощает/ выкупает другую)
-apparently - вероятно
-admin system - админ. система
-during a dig - во время раскопок
-to conduct an investigation - провести расследование
-to require - требовать
-main national highway - главная национальная магистраль
-to get us thinking - заставить нас задуматься
-under the rule - в соответствии с правилом
-grave - могила
-few clues - несколько подсказок
-a powerhouse - электростанция
-to seek - искать
-precious leads - драгоценные зацепки
-subtle - тонкий
-in close proximity - на близком расстоянии
-farther and farther from - дальше и дальше от
-beads - бусы
-a sword - меч
-a silver button - серебряная пуговица
-a merchant - торговец
-to support - поддерживать
-eventually - в конце концов
-tremendous - огромный
-to unveil the truth - открывать правду
-considerable significance - значительное значение
-surely - несомненно
-to expand - расширять
-responsible - ответственный
-the features - особенности
-folds in the tissue - складки на ткани
-surface - поверхность
-brain cells - клетки мозга
-skull - череп
-to fulfill - выполнять
-to emerge - появляться
-sequence - последовательность
-essential - существенный
-to amplify - усиливать
-a ferret - хорек
-smooth - гладкий
-to replicate - копировать
-to lend a lot of weight - придавать большое значение
-predominant effect - преобладающий эффект
-a contributor - участник
-intellectual disability - умственная отсталость
-take out a mortgage - взять ипотеку
-retire - выйти на пенсию
-retirement - пенсия (не деньги)
-mature - зрелый, взрослый, осознанный
-guide - направлять
-perspective - точка зрения, взгляд на что-то
-facility - объект
-to restrict - ограничивать
-strengthened - укрепленный
-temporarily - временно
-wheelchair - инвалидная коляска
-nursery - ясли
-leather - кожа
-restriction - ограничение
-marsh - болото
-drain - осушать
-poverty - бедность
-fair - справедливый
-rival - соперник
-extensive - обширный
-to squeeze - сжимать
-gain - выгода
-stroke - удар
-spine - позвоночник
-to enable - включить
-budding - многообещающий
-contribution - вклад
-velocity - скорость
-to pull out - вытаскивать
-unobtrusive - ненавязчивый
-cough - кашель
-remarkably - замечательно
-arguably - вероятно
-endurance - выносливость
-to replicate - копировать
-onward - далее
-invasion - вторжение
-prosperous - процветающий
-merchant - торговец
-money-lender - кредитор
-accommodation - размещение
-tenant - арендатор
-compound annual rate - совокупная годовая ставка
-to tempt - искушать
-explosion - взрыв
-and so forth - и так далее
-clearly labelled - с четким обозначением
-cavern - пещера
-paint splash - брызги красок
-refreshment - перерыв на отдых
-to make seat reservation - забронировать место
-fares - тарифы
-acclaimed - признанный
-end of term - окончание срока
-in the meantime - тем временем
-hoof - копыто
-wheel - колесо
-tension - напряжение
-sounds effects - звуковые эффекты
-Children play hopscotch in the playground - игра классики
-draw a hopscotch grid with chalk - мел
-climb trees - лазать по деревьям
-tree branches - ветви
-to ride scooters - кататься на самокатах
-to cycle - кататься на велосипеде
-around the neighbourhood - по окрестности
-pedestrian street - пешеходная улица
-arrangements - договоренности
-authority - авторитет
-complicated - сложный
-control - контролировать
-entertain - развлекать
-force - заставлять
-manners - манеры
-trouble - неприятности
-watch over - присматривать
-entertainment - развлечения
-resemble - быть похожим, напоминать ч-т
-own - иметь, владеть
-possess - обладать
-contain - содержать
-fit - подходить
-matter - значить
-owe - быть должным
-suit - подходить
-weigh -  весить
-appear - появляться
-doubt - сомневаться
-suppose - предполагать
-broadcasting - трансляция
-content - контент
-registered - зарегистрированный
-settings - настройки
-tool - инструмент
-failure - неудача
-encourage - побуждать
-quit - уходить
-circumstances - обстоятельства
-narrowcast - узконаправленный
-auto deletion - авто удаление
-reveal - раскрывать (тайну)
-ceases to exist - перестает существовать
-aware  - осведомленный
-self-censorship - самоцензура
-anxiety - тревожность
-addicted to - зависимый от
-unreachable - недостижимый
-despite - несмотря на
-advertisers - рекламодатели
-in a rush - в спешке
-to catch up - пообщаться, обменяться новостями
-sorry to interrupt you - извините, что перебиваю
-to rush off like this - так спешно уйти
-I‘ve got to go. - Мне пора идти.
-I need to get going. - Мне пора выдвигаться.
-My bus is about to leave. - Мой автобус вот-вот уйдёт.
-I have an early start tomorrow. - Мне завтра рано вставать.
-incredible - невероятный
-scenery - пейзаж, природа
-cave - пещера
-sunbathe - загорать
-climb the steep cliffs - взбираться на крутые скалы
-nature reserve - природный заповедник
-crab-eating birds - птицы, питающиеся крабами
-kayak on the river - сплав на байдарке
-temple - храм
-medieval - средневековый
-ancient remains - древние останки/ руины (часто городов/ зданий)
-ancient cities -  древние города
-ancient temples - древние храмы
-guided tour - экскурсия с гидом
-coach tour - автобусная экскурсия
-walking tour - пешеходная экскурсия
-valley - долина
-surrounding landscape - окружающая природа/ пейзаж
-steep path - крутая тропа
-steep hill - крутой холм
-steep cliff - крутой утес
-an amazing landscape - удивительный ландшафт
-zip wire across a waterfall -  спускаться на тарзанке над водопадом
-night market - ночной рынок
-an elephant reserve - заповедник слонов
-medieval walls - средневековые стены
-raft down a river - сплавляться по реке
-fortnight - 2 недели
-actually - вообще-то
-as long as - до тех пор пока, если
-youth hostel - молодежный хостел
-for a change - для разнообразия
-dam - дамба, плотина
-mosque - мечеть
-bungee jumping - прыжки с тарзанки
-global birth rate — мировой уровень рождаемости
-at risk — под угрозой
-a lot of research — много исследований
-cause — вызывать / являться причиной чего-либо
-invest billions — вложили миллиарды
-can't predict — нельзя предсказать
-invest more in exploring — вложить больше в изучение
-developing solar power — развитие солнечной энергетики
-find a cure for Alzheimer's — найти лекарство от болезни Альцгеймера
-cancer cells — раковые клеток
-climate change — изменение климата
-future earthquakes — будущие землетрясения
-how we will be affected by climate change — как изменение климата повлияет на нас
-identify genes — идентифицировать гены
-new sources of energy — новые источники энергии
-to fall steadily — неуклонно снижаться
-to increase dramatically — резко расти
-the bottom of the oceans — дно океанов
-run out of oil and gas — истощение запасов нефти и газа
-a cure - лекарство
-a clean fuel - чистое топливо
-so far - пока что
-concern - беспокойство
-victim - жертва
-to run a business - управлять бизнесом
-pharmacy - аптека
-polite - вежливый
-to appreciate - ценить
-to persuade - убеждать
-to spoil - портить
-complaints from - жалобы от
-anger grows - гнев растет
-to retire - уйти на пенсию
-participate in - участвовать в
-comment on - комментировать
-congratulate on - поздравлять с
-refer to - ссылаться на
-respond to - отвечать на
-contribute to - вносить вклад в
-approve of - одобрять
-consist of - состоять из
-suffer from - страдать от
-ways of greeting people - способы приветствия
-to register with the police -  зарегистрироваться в полиции
-short-term study visa - краткосрочная учебная виза
-to be aware of sth - быть в курсе
-an ambulance - скорая помощь
-an emergency - чрезвычайная ситуация
-see a doctor with/without an appointment - по предварительной записи
-contactless credit card - бесконтактная кредитная карта
-to push it down on the machine - приложить к автомату
-to enter university - поступить
-to shake hands - пожимать руки
-to kiss sb on the cheek - поцеловать в щеку
-to give each other a hug - обнимать
-obligation - обязательство
-permission - разрешение
-be required to -  необходимо (абсолютное обязательство)
-be not required to - не обязательно
-be supposed to - положено (слабое обязательство)
-be not supposed to - не положено (слабое обязательство)
-ought to - слабое обязательство
-be allowed to - разрешение
-be not allowed to - нет разрешения
-a rule you have broken - нарушенное правило
-against the law - противозаконно
-the Tube - метро (в Лондоне)
-to sing verses of the national anthem - спеть куплеты государственного гимна
-to access healthcare - получить доступ к мед обслуживанию
-to swear in public - ругаться на публике
-to pay a fine - платить штраф
-to split the bill - делить счет
-to let everyone off the train - выпустить всех из поезда
-to respect privacy - уважать частную жизнь
-to bring the price down - снизить цену
-to hold hands in public - держаться за руки на публике
-to blow your nose in public - сморкаться на публике
-to buy sth in return - оплатить в следующий раз (для другого)
-a charge for tap water - плата за воду из-под крана
-truthful - правдивый
-to claim - заявлять
-to go on to - перейти к
-to emphasise - подчеркнуть
-obligation - обязательство
-permission - разрешение
-customs - таможня
-to go backwards and forwards between Moscow and Kirov - ездить туда-сюда между городами
-for quite a while - довольно долгое время
-I kind of regret it - Я как бы сожалею об этом.
-uncommon for people - необычно для людей
-relief - облегчение
-to refuse to get out of bed - отказываться вставать с постели
-to have a role in society - играть определенную роль в обществе
-to make a wish - загадать желание
-a lid - крышка
-stuff - материал
-a steamer - пароварка
-it stands for - это означает/ расшифровывается
-Does that make sense? - Это имеет смысл? Это понятно?
-to vote for - голосовать за
-corkscrew - штопор
-basement - подвал
-to give something up - отказаться от чего-либо
-renewable - возобновляемый
-to push for change - добиваться перемен
-to work on - работать над
-spot - пятно
-gold mine - золотой рудник
-go sightseeing - смотреть достопримечательности
-flavours - вкусовые добавки
-frankly speaking - откровенно говоря
-seed - семя
-gooseberry - крыжовник
-tangerine trees - мандариновые деревья
-cultivator - культиватор
-weed remover - средство для удаления сорняков
-appliance - прибор
-honour - честь
-bitterly - горько
-wealthy - состоятельный
-dependants - зависимые от тебя люди (иждивенцы)
-tragedies - трагедии
-at the dawn of - на заре (чего-то)
-rigorous - строгий
-tremendous - потрясающий
-durable - долговечный
-apprenticeship - ученичество, обучение рабочей профессии
-exemplify by - служить примером
-pupilage - ученичество
-commitment - приверженность
-curriculum - учебный план
-monk - монах
-veiled up - завуалированный
-dispute - спор
-to gain - получить
-ecclesiastical - церковный
-secular - светский
-to obey orders - подчиняться приказам
-independent bodies - независимые органы
-to express your ideals - выражать свои идеалы
-enormous - огромный
-devotedly - преданно
-outrageous - возмутительный
-to reach an agreement - достичь соглашения
-to get rid of sth - избавиться от
-observant - наблюдательный
-to take into account - принимать во внимание
-to come into existence - появиться на свет
-destination - пункт назначения
-alongside - рядом с, вместе с
-spare ticket - запасной билет
-straightaway - сразу же
-to rush out - выбежать из
-ceiling - потолок
-tray - поднос
-to trip over - споткнуться об
-be cross - быть сердитым
-an ugly cover - уродливая обложка
-scratch - царапина
-elbow - локоть
-to lift up - подняться
-to flow out - вытекать наружу
-afterwards - после этого
-to borrow a car - взять на прокат машину
-ladder - лестница (по типу стремянки)
-stairs - лестница (как в многоквартирном доме)
-steps - ступени
-tap on - нажать на
-to press - давить
-to mix up - перемешать, смешать
-to slip - поскользнуться
-to turn up - появиться
-to install - устанавливать
-to tick - отметить галочкой
-to charge - заряжать
-to spill - проливать
-refund - возврат денег
-wheel - колесо
-plumber - сантехник
-fix a water pipe - чинить водопроводную трубу
-clog - засор
-crack - трещина
-stain - пятно
-He might trip over something. - Он может обо что-то споткнуться.
-mower - косилка
-a person is mowing a lawn - человек подстригает газон
-cone - шишка
-run sth over - переехать через что-то
-anthill - муравейник
-insect - насекомое
-like a hedgehog or frog - еж/лягушка
-the mower could roll over foot/ leg - газономашинка может переехать через ногу
-flowerbed - цветочная клумба
-misspell - ошибиться в написании ч-л
-recipient - получатель
-to pick smt up - подобрать ч-л (с земли)
-to bend down - нагнуться
-burst - лопнуть
-kidnapping - похищение человека
-blackmail - шантаж
-bribery - взяточничество
-burglary - кража со взломом
-drug dealing - торговля наркотиками
-fraud - мошенничество
-hacking - взлом
-hijacking - угон самолета
-mugging - уличный грабеж
-murder - убийство
-rape - изнасилование
-robbery - ограбление
-smuggling - контрабанда
-stalking - преследование
-terrorism - терроризм
-theft - кража
-vandalism - вандализм
-to shoot someone dead - застрелить кого-то
-armed - вооруженный
-throw paint on sth - облить краской
-to transfer money - переводить деньги
-bomb exploded - бомба взорвалась
-to hold out - сопротивляться
-attack - нападение
-gang - банда
-robber - грабитель
-thieve - вор
-trial - судебный процесс
-victim - жертва
-witness - свидетель
-to arrest - арестовать
-to break into - проникнуть
-to claim - заявлять
-to free - освободить
-to get away - скрыться
-jewellery worth - ювелирка на сумму
-badly hurt - тяжело ранен
-emergency services - службы ЧС
-jail - тюрьма
-to lock sb - запереть
-cycle lane - велодорожка
-cubs - детеныши
-to pay off your debt - выплатить долг
-to sort sth out - уладить
-gears - шестеренки
-money-back guarantee - гарантия возврата денег
-deal - сделка
-fault - неисправность
-to turn up - появляться
-to take sth back - вернуть
-to exchange - обменять
-loan - кредит
-to crack - взломать/решить проблему
-overcharge - завысить цену
-undercooked - недоваренный
-underpaid - низкооплачиваемый
-overpaid - переплаченный
-underdeveloped - слаборазвитый
-overused - переиспользованный
-underachieve - не добиваться успеха
-overestimate - переоценивать
-underestimate - недооценивать
-She looks defensive. - Она выглядит так, будто защищается.
-frown - хмуриться
-a mortgage - ипотека
-receipt - чек (о покупке)
-It was a final sale item. - Эта вещь продавалась по акции “финальная цена”.
-non-refundable items - товары, не подлежащие возврату
-to keep sb satisfied - сохранить удовлетворенность
-It doesn’t seem to matter much - не иметь большого значения
-disastrous - губительный
-incredibly well - невероятно хорошо
-to set off for London - отправиться в
-a tough job - тяжелая работа
-spectacular - впечатляющий
-cliff - утес
-valley - долина
-to charge up - заряжать
-adventure - приключение
-stunning - ошеломляющий
-scramble - карабкаться
-in the shape of - в форме чего-то
-spacious - просторный
-to peer at - присматриваться к
-essential - важный
-extraordinary - экстраординарный
-boiling weather - очень жаркая погода
-exhausted - измученный
-to have lunch/dinner/breakfast - обедать/ужинать/завтракать
-at university - в университете
-at home - дома
-in picture 1, I can see… - на картинке 1 я вижу…
-to go to a restaurant - пойти в ресторан
-to be allergic to smth - иметь аллергию на что-либо
-panoramic windows - панорамные окна
-with a fantastic view of the city - с потрясающим видом на город
-on the 28th of July - 28 июля
-Would it be possible to…? - Было бы возможно…?
-Do you think you could (possibly)...? - Как думаете, вы могли бы (возможно)…?
-Would you mind moving…? - Вы не могли бы переместить…?
-I would be grateful if you could - Я был бы признателен, если бы вы могли
-I was wondering if we could… - Интересно, не могли бы мы…
-Could/can you (please)...? - Не могли бы вы (пожалуйста)…?
-(Please) call me… - (Пожалуйста,) звоните мне…
-a five-star hotel - пятизвёздочный отель
-Saint Isaac's Cathedral - Исаакиевский собор
-The Eiffel Tower - Эйфелева башня
-I missed the last metro home. - Я опоздал на последний метро домой.
-I’d rather be up… - я бы предпочёл
-I’d prefer… - я бы предпочёл
-I don’t have any strong feelings… - у меня нет сильных чувств по этому поводу…
-In picture one, I can see… - на первой картинке я вижу…
-In the first picture, I can see… - на первой картинке я вижу…
-do water sports - заниматься водными видами спорта
-go on a cruise - отправиться в круиз
-go on a safari - отправиться на сафари
-go skiing - кататься на лыжах
-the idea of - идея (чего-либо)
-Travel and Tourism - путешествия и туризм
-traveller/visitor - путешественник/посетитель
-travel to - ехать в
-We departed from Vnukovo at 6 am. - Мы вылетели из Внукова в 6 утра.
-We set out at 3 am. - Мы отправились в 3 часа ночи.
-arrive in Moscow - прибыть в Москву
-go on an excursion to Sochi - поехать на экскурсию в Сочи
-go on a trip to Sochi - поехать в поездку в Сочи
-We are set up with everything we need for the journey. - У нас есть всё необходимое для поездки.
-We used the cat to flush the mice out. - Мы использовали кошку, чтобы выгнать мышей.
-have fun offline/ without screens - веселиться офлайн / без экранов
-There is a real mix. - Там настоящая смесь.
-Why did you come down here? - Почему ты спустился сюда?
-Dear Sir/Madam, - Уважаемый господин/госпожа,
-Best regards, - С наилучшими пожеланиями,
-Hope you are all well. - Надеюсь, у вас всё хорошо.
-Cheers, - Пока! / Всего доброго
-I’ll email you again nearer the time and let you know exactly what time we’ll be leaving. - Я напишу вам ближе к дате и точно сообщу, во сколько мы выезжаем.
-Hi everyone, - Всем привет,
-Lots of love, - С любовью,
-Best wishes, - Всего наилучшего,
-I remember that you also did not get with one of your collegues. Tell me how it ended? - Помню, ты тоже не поладил с одним из коллег. Расскажи, чем всё закончилось?
-I’m keen on cooking. - Я увлекаюсь готовкой.
-make mistakes - делать ошибки
-do an exam - сдавать экзамен
-make good money - хорошо зарабатывать
-do exercise - заниматься спортом
-set goals - ставить цели
-achieve goals - достигать целей
-work-life balance - баланс между работой и личной жизнью
-a phone-in radio show - радиопередача с прямыми звонками слушателей
-Judging by her posture, she is confident. - Судя по её осанке, она уверена в себе.
-As for the job they are doing,... - Что касается работы, которую они делают,...
-access sth through an app - получать доступ к чему-либо через приложение
-It’s nice when your work is recognized. - Приятно, когда твою работу признают.
-State verbs - глаголы состояния
-believe in - верить в
-invest in - инвестировать в
-concentrate on - сосредоточиться на
-depend on - зависеть от
-I haven’t heard of that before. - Я раньше об этом не слышал.
-I’ve forgotten the word for it. - Я забыл слово для этого.
-social setting - социальная обстановка
-I hope that these suggestions will be taken into account. - Надеюсь, эти предложения будут приняты во внимание.
-Please let me know if there is anything else you need from me before the start of study. - Пожалуйста, дайте знать, если вам нужно от меня что-то ещё до начала обучения.
-the return period has expired - срок возврата истёк
-breaking even - выход на безубыточность
-to take over - перенимать, поглощать
-launching - запуск
-to launch - запускать
-to apply for a job - подавать заявку на работу
-to make a loss - нести убытки
-to borrow money - занимать деньги
-newsagents - газетный киоск
-grocery store - продуктовый магазин`;
+/* ---------- данные ---------- */
+// [тема, english, русский] — из таблицы Ани
+const BASE = [["Eating out", "terrible", "ужасный"], ["Eating out", "packed", "забитый"], ["Eating out", "decent", "приличный"], ["Eating out", "set menu", "комплексное меню"], ["Eating out", "outdoor heater", "обогреватель"], ["Eating out", "still", "всё-таки"], ["Eating out", "plenty", "много"], ["Eating out", "to book", "бронировать"], ["Eating out", "in advance", "заранее"], ["Eating out", "canteen", "столовая"], ["Eating out", "to meet", "знакомиться"], ["Eating out", "a Lebanese place", "ливанский ресторан"], ["Eating out", "quite often", "довольно часто"], ["Eating out", "stuff apart from", "что-то, отличное от"], ["Eating out", "to clarify", "уточнить"], ["Eating out", "to have lunch/dinner/breakfast", "обедать/ужинать/завтракать"], ["Eating out", "at university", "в университете"], ["Eating out", "at home", "дома"], ["Eating out", "in picture 1, I can see…", "на картинке 1 я вижу…"], ["Eating out", "to go to a restaurant", "пойти в ресторан"], ["Eating out", "in the square", "на площади"], ["Eating out", "office party", "корпоратив"], ["Eating out", "to tell the truth", "говорить правду"], ["Eating out", "true", "настоящий"], ["Eating out", "close to the beach", "близко"], ["Eating out", "next to the beach", "рядом"], ["Eating out", "queue", "очередь"], ["Eating out", "It takes me an hour to get to uni.", "занимать (время)"], ["Eating out", "the rest", "остальные"], ["Eating out", "discount", "скидка"], ["Eating out", "It took us ages to decide.", "Нам потребовалась “вечность”, чтобы решить."], ["Eating out", "almost", "почти"], ["Eating out", "to introduce me (to sb)", "представить меня (кому-то)"], ["Eating out", "if no one else minds", "если никто не возражает"], ["Eating out", "to suit everyone", "всем подходит"], ["Eating out", "to get the order wrong", "перепутать заказ"], ["Eating out", "to be allergic to smth", "иметь аллергию на что-либо"], ["Eating out", "to put up the prices", "поднять цены"], ["Eating out", "to feel quite ill", "чувствую себя приболевшим"], ["Eating out", "owner", "владелец"], ["Eating out", "What a shame!", "Как жаль!"], ["Eating out", "lamb dish", "блюдо из баранины"], ["Eating out", "strongly flavoured", "с ярко выраженным вкусом"], ["Eating out", "extremely crowded", "чрезвычайно многолюдно"], ["Eating out", "to share", "делиться"], ["Eating out", "main course", "основное блюдо"], ["Eating out", "ham", "ветчина"], ["Eating out", "honestly", "честно говоря"], ["Eating out", "I almost cried.", "Я чуть не заплакал."], ["Eating out", "the news", "новости"], ["Eating out", "That’s it!", "Точно!"], ["Eating out", "good value", "хорошее соотношение цены и качества"], ["Eating out", "pound", "фунт"], ["Eating out", "fancy", "хотеть"], ["Eating out", "on the high street", "на центральной улице"], ["Eating out", "It is called “Cheese”.", "называется"], ["Develop your writing", "to arrange a party", "организовать вечеринку"], ["Develop your writing", "requests", "запросы"], ["Develop your writing", "work-related", "связанный с работой"], ["Develop your writing", "grateful", "благодарный"], ["Develop your writing", "recent", "недавний"], ["Develop your writing", "staff", "персонал"], ["Develop your writing", "to confirm", "подтверждать"], ["Develop your writing", "annual", "ежегодный"], ["Develop your writing", "confirmation", "подтверждение"], ["Develop your writing", "whatever", "что угодно"], ["Develop your writing", "to be back asap", "вернуться как можно быстрее"], ["Develop your writing", "ahead of time", "раньше времени"], ["Develop your writing", "panoramic windows", "панорамные окна"], ["Develop your writing", "with a fantastic view of the city", "с потрясающим видом на город"], ["Develop your writing", "lights", "гирлянды"], ["Develop your writing", "a day off", "выходной"], ["Develop your writing", "holiday", "отпуск"], ["Develop your writing", "to compare", "сравнивать"], ["Develop your writing", "features", "особенности"], ["Develop your writing", "high chair", "стул для кормления"], ["Develop your writing", "facing away from the road", "лицом в сторону от дороги"], ["Develop your writing", "slightly", "слегка"], ["Develop your writing", "initial", "первоначальный"], ["Develop your writing", "if you can make it", "сможете ли вы придти"], ["Develop your writing", "on the 28th of July", "28 июля"], ["Develop your writing", "Would it be possible to…?", "Было бы возможно…?"], ["Develop your writing", "Do you think you could (possibly)...?", "Как думаете, вы могли бы (возможно)…?"], ["Develop your writing", "Would you mind moving…?", "Вы не могли бы переместить…?"], ["Develop your writing", "I would be grateful if you could", "Я был бы признателен, если бы вы могли"], ["Develop your writing", "I was wondering if we could…", "Интересно, не могли бы мы…"], ["Develop your writing", "Could/can you (please)...?", "Не могли бы вы (пожалуйста)…?"], ["Develop your writing", "(Please) call me…", "(Пожалуйста,) звоните мне…"], ["A place to live", "it is common for people…", "это является обычным для людей"], ["A place to live", "It was freezing.", "Было холодно."], ["A place to live", "tiny", "крошечный"], ["A place to live", "a rough area", "неспокойный район"], ["A place to live", "surrounded by sth", "окруженный чем-то"], ["A place to live", "field", "поле"], ["A place to live", "to move out", "съезжать"], ["A place to live", "to move away", "уезжать"], ["A place to live", "from the area", "из района"], ["A place to live", "landlord", "домовладелец"], ["A place to live", "to put up the rent", "повысить арендную плату"], ["A place to live", "good condition", "хорошее состояние"], ["A place to live", "lively", "оживленный"], ["A place to live", "a slightly safer neighborhood", "немного более безопасный район"], ["A place to live", "covering", "покрытие"], ["A place to live", "storage", "место хранения"], ["A place to live", "to knock (a building) down", "сносить"], ["A place to live", "to repair", "ремонтировать"], ["A place to live", "to put in central heating", "подключить центральное отопление"], ["A place to live", "the basement", "подвал"], ["A place to live", "to keep sth clean and tidy", "поддерживать чистоту и порядок"], ["A place to live", "to move in with sb", "переезжать к кому-то"], ["A place to live", "to share the cost", "делить расходы"], ["A place to live", "originally", "первоначально"], ["A place to live", "on the edge of", "на окраине"], ["A place to live", "even more", "ещё более"], ["A place to live", "ended up in a terrible condition", "оказалось в ужасном состоянии"], ["A place to live", "eventually", "в конце концов"], ["A place to live", "a couple of minutes", "несколько минут"], ["A place to live", "quite noisy", "довольно шумно"], ["A place to live", "quiet", "тишина"], ["A place to live", "sidewalk", "тротуар"], ["A place to live", "factory", "фабрика"], ["A place to live", "stairs", "лестница"], ["A place to live", "terraced houses", "дома ленточной застройки"], ["A place to live", "empty", "пустой"], ["A place to live", "lorry", "грузовик"], ["A place to live", "van", "фургон"], ["A place to live", "to redecorate", "сделать ремонт"], ["A place to live", "to relocate", "переехать на другое место жительства"], ["A place to live", "noisy", "шумный"], ["A place to live", "neighbors", "соседи"], ["A place to live", "unsafe", "небезопасный"], ["A place to live", "village", "деревня"], ["A place to live", "fortune", "состояние (материальное)"], ["A place to live", "messy", "грязный, беспорядочный"], ["A place to live", "fair", "справедливый"], ["A place to live", "a spare bed", "лишняя/ дополнительная кровать"], ["A place to live", "shape", "форма"], ["A place to live", "a five-star hotel", "пятизвёздочный отель"], ["A place to live", "magnificent", "величественный"], ["A place to live", "impressive", "впечатляющий"], ["A place to live", "unique", "уникальный"], ["A place to live", "Saint Isaac's Cathedral", "Исаакиевский собор"], ["A place to live", "in the suburbs", "в пригороде"], ["A place to live", "move to the suburbs", "переехать жить в пригород"], ["A place to live", "urban redevelopment", "перепланировка города"], ["A place to live", "presenter", "ведущий программы"], ["A place to live", "make some requests", "попросить о чем-то"], ["Develop your reading", "a degree in…", "степень в области (высшее образование)"], ["Develop your reading", "to attract attention", "привлекать внимание"], ["Develop your reading", "to develop a style", "разрабатывать стиль"], ["Develop your reading", "new and different ways", "новые и непохожие способы"], ["Develop your reading", "competition", "соревнование, конкуренция"], ["Develop your reading", "rarely", "редко"], ["Develop your reading", "to remain", "оставаться"], ["Develop your reading", "tower", "башня"], ["Develop your reading", "The Eiffel Tower", "Эйфелева башня"], ["Develop your reading", "tourist attractions", "достопримечательности"], ["Develop your reading", "at least", "как минимум"], ["Develop your reading", "curve", "кривая, изгиб"], ["Develop your reading", "to look at sth", "знакомиться с ч-л, изучать ч-л"], ["Develop your reading", "though", "хотя, однако"], ["Develop your reading", "think", "thought - думать, считать"], ["Develop your reading", "association", "ассоциация"], ["Develop your reading", "feel", "думать"], ["Develop your reading", "before long", "вскоре"], ["Develop your reading", "Beijing", "Пекин"], ["Develop your reading", "Denmark", "Дания"], ["Develop your reading", "said", "сказал"], ["Develop your reading", "a heart attack", "инфаркт"], ["Develop your reading", "for many years to come", "еще долгие-долгие годы"], ["Develop your reading", "very few", "очень мало"], ["Develop your reading", "notice", "замечать"], ["Develop your reading", "common", "распространенный"], ["Develop your reading", "dictionary", "словарик"], ["A late night", "to stay up late", "не ложиться спать допоздна"], ["A late night", "recently", "недавно"], ["A late night", "to tidy up", "прибраться"], ["A late night", "to go out", "выходить гулять, развлекаться"], ["A late night", "to go on", "продолжать"], ["A late night", "in a row", "подряд"], ["A late night", "to get stuck in traffic", "застрять в пробке"], ["A late night", "it was worth it", "оно того стоило"], ["A late night", "go out for dinner/ a walk/ a coffee", "пойти куда-нибудь поужинать"], ["A late night", "to queue to get into a restaurant/ museum/ cafe", "встать в очередь, чтобы зайти к-л"], ["A late night", "I got talking to some friends online", "заболтался"], ["A late night", "I could rely on you", "полагаться на"], ["A late night", "I get on with everyone", "найти общий язык"], ["A late night", "Can you pass the message on to Jan?", "передать дальше"], ["A late night", "to hang on", "подождать"], ["A late night", "Things can't go on like this", "продолжать"], ["A late night", "I'll pick you up from your hotel", "забрать"], ["A late night", "to hurry up", "торопиться"], ["A late night", "to give up", "сдаваться"], ["A late night", "to bark", "лаять"], ["A late night", "to expect", "ожидать"], ["A late night", "quite violent", "довольно жестокий"], ["A late night", "a night owl", "“сова”"], ["A late night", "an early bird", "“жаворонок”"], ["A late night", "broken vows", "нарушенные обещания"], ["A late night", "vow", "обещание, клятва"], ["A late night", "to throw a party", "устроить праздник"], ["A late night", "I missed the last metro home.", "Я опоздал на последний метро домой."], ["A late night", "the other night", "на днях, как-то вечером"], ["A late night", "afterwards", "впоследствии"], ["A late night", "right away", "немедленно"], ["A late night", "to go on sale", "поступить в продажу"], ["A late night", "to find on my own", "найти самостоятельно"], ["A late night", "I was dancing for hours", "часами"], ["A late night", "to get to bed until the morning", "до утра"], ["A late night", "nearly miss flight back home", "чуть не опоздать"], ["Develop your listening", "day/ night shift", "смена"], ["Develop your listening", "evidence", "доказательства"], ["Develop your listening", "to struggle", "бороться"], ["Develop your listening", "higher rates of heart disease", "более высокие показатели сердечно-сосудистых заболеваний"], ["Develop your listening", "to suffer from", "страдать от"], ["Develop your listening", "heart/brain aging", "старение"], ["Develop your listening", "at night", "ночью"], ["Develop your listening", "light", "lit - lit - зажигать"], ["Develop your listening", "suddenly", "внезапно"], ["Develop your listening", "a matter of choice", "вопрос (личного) выбора"], ["Develop your listening", "rather than", "вместо того, чтобы"], ["Develop your listening", "whether", "ли"], ["Develop your listening", "compare", "сравнивать"], ["Develop your listening", "compared to", "по сравнению с"], ["Develop your listening", "sign", "знак, признак"], ["Develop your listening", "rush", "бежать, торопиться"], ["Develop your listening", "obviously", "очевидно"], ["Develop your listening", "concern", "беспокоить"], ["Develop your listening", "catch up on sth", "“догонять”, наверстывать упущенное"], ["English in action", "escape the crowd", "сбежать от толпы"], ["English in action", "my kind of place", "место в моем вкусе"], ["English in action", "either way", "в любом случае"], ["English in action", "rather", "скорее"], ["English in action", "I’d rather be up…", "я бы предпочел"], ["English in action", "I’d prefer…", "я бы предпочел"], ["English in action", "If it was just up to me", "если бы это зависело только от меня"], ["English in action", "I don’t have any strong feelings…", "у меня нет никаких сильных чувств"], ["English in action", "to be stuck in one place", "застрять на одном месте"], ["English in action", "run the place", "управлять местом"], ["English in action", "sunbathe", "загорать"], ["English in action", "In picture one, I can see…", "на первой картинке я вижу…"], ["English in action", "In the first picture, I can see…", "на первой картинке я вижу…"], ["English in action", "do water sports", "заниматься водными видами спорта"], ["English in action", "either… or…", "либо, либо"], ["English in action", "tower", "башня"], ["English in action", "on an island", "на острове"], ["English in action", "He is trekking in the mountains.", "ходьба по пересеченной местности"], ["English in action", "snow-capped mountains", "заснеженные горы"], ["English in action", "whereas", "а, но"], ["English in action", "natural reserve", "заповедник"], ["English in action", "go on a cruise", "отправиться в круиз"], ["English in action", "go on a safari", "отправиться на сафари"], ["English in action", "go backpacking", "с рюкзаком"], ["English in action", "go on a city break", "съездить посмотреть другой город"], ["English in action", "go skiing", "кататься на лыжах"], ["English in action", "the idea of", "идея (чего-либо)"], ["English in action", "i would rather be", "я бы предпочел быть"], ["English in action", "Travel and Tourism", "путешествия и туризм"], ["English in action", "cabin", "каюта"], ["English in action", "cottage", "коттедж"], ["English in action", "guesthouse", "гостевой дом"], ["English in action", "inn", "гостиница"], ["English in action", "self-catering flat", "квартира с собственной кухней"], ["English in action", "journey", "путешествие"], ["English in action", "round trip", "круговой рейс"], ["English in action", "package holiday", "отпуск “всё включено”"], ["English in action", "voyage", "путешествие"], ["English in action", "ramble", "бродить"], ["English in action", "trek", "путешествие"], ["English in action", "ferry", "паром"], ["English in action", "crossing", "переход/переправа"], ["English in action", "on foot", "пешком"], ["English in action", "holiday-maker", "отдыхающий"], ["English in action", "sightseer", "экскурсант"], ["English in action", "traveller/visitor", "путешественник/посетитель"], ["English in action", "courier", "курьер"], ["English in action", "host(ess)", "хост"], ["English in action", "steward(ess)", "стюард"], ["English in action", "customs officer", "сотрудник таможни"], ["English in action", "coach driver", "водитель автобуса"], ["English in action", "porter", "носильщик"], ["English in action", "receptionist", "администратор"], ["English in action", "ticket officer", "билетный кассир"], ["English in action", "travel agent", "турагент"], ["English in action", "bus stop", "остановка"], ["English in action", "bus station", "автовокзал"], ["English in action", "taxi rank", "стоянка такси"], ["English in action", "arrivals", "прибытие"], ["English in action", "departure", "отправление"], ["English in action", "departure lounge", "зал отправления"], ["English in action", "harbour", "гавань"], ["English in action", "abroad", "за границей"], ["English in action", "overseas", "за рубежом"], ["English in action", "backpack", "рюкзак"], ["English in action", "holdall", "дорожная сумка"], ["English in action", "luggage", "багаж"], ["English in action", "suitcase", "чемодан"], ["English in action", "trolley", "тележка"], ["English in action", "board card/ boarding pass", "посадочный талон"], ["English in action", "cheques", "чеки"], ["English in action", "foreign currency", "иностранная валюта"], ["English in action", "plan an itinerary", "спланировать маршрут"], ["English in action", "book a holiday/flight", "забронировать"], ["English in action", "reserve a seat/room", "зарезервировать"], ["English in action", "travel to", "ехать в"], ["English in action", "depart from", "выезжать из"], ["English in action", "We departed from Vnukovo at 6 am.", "Мы вылетели из Внукова в 6 утра."], ["English in action", "set off", "отправляться"], ["English in action", "set out", "отправиться в путь"], ["English in action", "We set out at 3 am.", "Мы отправились в 3 часа ночи."], ["English in action", "arrive in Moscow", "прибыть в Москву"], ["English in action", "land in Moscow", "приземлиться в Москве"], ["English in action", "check in", "зарегистрироваться в гостинице"], ["English in action", "check out", "выезд из гостиницы"], ["English in action", "do some/go sightseeing", "посмотреть достопримечательности"], ["English in action", "go on an excursion to Sochi", "поехать на экскурсию в Сочи"], ["English in action", "go on a trip to Sochi", "поехать в поездку в Сочи"], ["English in action", "pay a bill", "оплатить счет"], ["English in action", "run out of petrol/money", "закончился бензин/деньги"], ["English in action", "caravan", "дом на колесах"], ["IELTS 1", "getting around the problem", "обход проблемы, ее решение"], ["IELTS 1", "unforeseen outcomes", "непредвиденные результаты"], ["IELTS 1", "to set up", "подготовить"], ["IELTS 1", "We are set up with everything we need for the journey.", "У нас есть всё необходимое для поездки."], ["IELTS 1", "the main driver", "главный фактор"], ["IELTS 1", "for decades", "на протяжении десятилетий"], ["IELTS 1", "to flush out", "избавиться от"], ["IELTS 1", "We used the cat to flush the mice out.", "Мы использовали кошку, чтобы выгнать мышей."], ["IELTS 1", "to roast the turkey", "жарить индейку"], ["IELTS 1", "to feast", "пировать"], ["IELTS 1", "home is equipped", "дом оборудован"], ["IELTS 1", "to stir up side dishes", "приготовление гарниров"], ["IELTS 1", "clean-up time", "время уборки"], ["IELTS 1", "electric/gas stove", "плита"], ["IELTS 1", "wood stove", "дровяная печь"], ["IELTS 1", "treated with flame", "обработанный пламенем"], ["IELTS 1", "to spread", "распространять"], ["IELTS 1", "to release", "освобождать"], ["IELTS 1", "compared to", "в сравнении с"], ["IELTS 1", "evidence", "доказательства"], ["IELTS 1", "studies have linked", "исследования показали"], ["IELTS 1", "to raise awareness", "повысить осведомленность"], ["IELTS 1", "skin irritation", "кожное раздражение"], ["IELTS 1", "dust", "пыль"], ["IELTS 1", "trade-off", "компромисс"], ["IELTS 1", "portable", "портативный"], ["IELTS 1", "study", "исследование"], ["IELTS 1", "observe", "заметить (= сказать)"], ["IELTS 1", "a new perspective on sth", "новый взгляд на что-то"], ["IELTS 1", "the vast majority of sth", "подавляющее большинство"], ["IELTS 1", "exposure", "подвергаться воздействию чего-то"], ["IELTS 1", "to harm health", "вредить здоровью"], ["IELTS 1", "to conduct experiments", "проводить эксперименты"], ["IELTS 1", "to get affected", "попасть под влияние"], ["IELTS 1", "to stay away from", "держаться подальше от"], ["IELTS 1", "pioneer", "первопроходец"], ["IELTS 1", "to leave behind", "оставить позади"], ["IELTS 1", "to perform a task", "выполнить задание"], ["IELTS 1", "rapidly", "быстро"], ["IELTS 1", "consistently", "последовательно"], ["IELTS 1", "pottery", "керамика"], ["IELTS 1", "multiple", "множественный"], ["IELTS 1", "to accomplish", "выполнить"], ["IELTS 1", "to involve", "привлекать (во что-то)"], ["IELTS 1", "tedious", "утомительный"], ["IELTS 1", "painstakingly", "кропотливо"], ["IELTS 1", "a fraction of the time", "малая часть времени"], ["IELTS 1", "consistency", "последовательность"], ["IELTS 1", "feasibility of using a computer", "целесообразность"], ["IELTS 1", "the research relied on breakthroughs", "исследование опиралось на научные открытия"], ["IELTS 1", "mainstay", "главная опора"], ["IELTS 1", "to recognize", "распознавать"], ["IELTS 1", "breed of dog", "порода собаки"], ["IELTS 1", "to apply this approach", "применить этот подход"], ["IELTS 1", "until now", "до сих пор"], ["IELTS 1", "time-consuming", "отнимающий много времени"], ["IELTS 1", "to express a decision", "выразить решение"], ["IELTS 1", "to recruit experts", "набрать экспертов"], ["IELTS 1", "remarkable", "замечательный"], ["IELTS 1", "in a relatively short period of time", "за относительно короткий промежуток времени"], ["IELTS 1", "tens of thousands", "десятки тысяч"], ["IELTS 1", "outperformed", "превзойденный"], ["IELTS 1", "to point sth out", "указать на"], ["IELTS 1", "thereby", "тем самым"], ["IELTS 1", "trash dump", "мусорная свалка"], ["IELTS 1", "I fervently /ˈfɜː.vənt.li/ hope", "я горячо надеюсь"], ["IELTS 1", "to adopt this approach", "принять этот подход"], ["IELTS 1", "It makes so much sense!", "Это имеет большой смысл."], ["IELTS 1", "to explore practical applications", "исследовать практическое применение"], ["IELTS 1", "usefulness", "полезность"], ["IELTS 1", "efforts", "усилия"], ["IELTS 1", "to address an embarrassing issue", "решить смущающую проблему"], ["IELTS 1", "solely", "исключительно"], ["IELTS 1", "an array", "массив"], ["IELTS 1", "to justify", "обосновать"], ["IELTS 1", "to single out", "выделить"], ["IELTS 1", "a promising way", "многообещающий способ"], ["IELTS 1", "to assist", "помогать"], ["IELTS 1", "applicable", "применимый"], ["IELTS 1", "to propose", "предлагать"], ["IELTS 1", "to implement", "осуществлять"], ["IELTS 1", "to come out of thin air", "появиться из ниоткуда"], ["IELTS 1", "be stuck with", "быть под сильным впечатлением"], ["IELTS 1", "sudden insight", "внезапное озарение"], ["IELTS 1", "accurate", "точный"], ["IELTS 1", "conscious", "сознательный"], ["IELTS 1", "be rushed or sloppy", "поспешны или небрежны"], ["IELTS 1", "The process runs to completion", "процесс идет к завершению"], ["IELTS 1", "into awareness", "в сознании"], ["IELTS 1", "breakthrough idea", "прорывная идея"], ["IELTS 1", "settling for an idea", "довольствоваться идеей"], ["IELTS 1", "deliberately", "намеренно"], ["IELTS 1", "fallacy", "ошибочно"], ["IELTS 1", "to neglect", "пренебрегать"], ["IELTS 1", "to provide", "предоставить"], ["IELTS 1", "scrambled image", "искаженное изображение"], ["IELTS 1", "to press the button", "нажать на кнопку"], ["IELTS 1", "Overwhelmingly,", "подавляющее большинство"], ["IELTS 1", "versus", "против"], ["IELTS 1", "Feeling of anxiety", "чувство тревоги"], ["IELTS 1", "a soft target date", "установленная дата"], ["IELTS 1", "the threshold of consciousness", "порог сознания"], ["IELTS 1", "to lay out", "выложить"], ["IELTS 1", "genuine", "подлинный"], ["The roadmap report", "tokens", "фишки (герои, которыми ты играешь)"], ["The roadmap report", "checkmate", "шах и мат"], ["The roadmap report", "opponent", "противник"], ["The roadmap report", "tournament", "турнир"], ["The roadmap report", "all over the world = worldwide", "всемирный"], ["The roadmap report", "tile", "плитка"], ["The roadmap report", "to play all your tiles", "сыграть все свои фишки"], ["The roadmap report", "to get rid of all your tiles", "избавиться от всех фишек"], ["The roadmap report", "to roll a dice", "бросать кубик"], ["The roadmap report", "to move your token along a path", "перемещать фишку по траектории"], ["The roadmap report", "you’re out", "ты проиграл"], ["The roadmap report", "take a turn", "твоя очередь"], ["The roadmap report", "pick a character", "выбери персонажа"], ["The roadmap report", "move your character", "двигай своего персонажа"], ["The roadmap report", "to put down", "отпустить"], ["The roadmap report", "controller", "джойстик"], ["The roadmap report", "games convention", "съезд участников"], ["The roadmap report", "to share", "делиться с другими"], ["The roadmap report", "in-app purchase", "покупка в приложении"], ["The roadmap report", "to switch from sth to sth", "менять с одного на другое"], ["The roadmap report", "make better financial sense", "финансово выгоднее"], ["The roadmap report", "for a special occasion", "по особому случаю"], ["The roadmap report", "have fun offline/ without screens", "веселиться офлайн / без экранов"], ["The roadmap report", "I love hanging out in cafes.", "тусить"], ["The roadmap report", "on Friday night", "вечером в пятницу"], ["The roadmap report", "toddler", "ребенок от 1 года до 3 лет"], ["The roadmap report", "There is a real mix.", "Там настоящая смесь."], ["The roadmap report", "a refreshing change", "приятное разнообразие"], ["The roadmap report", "play checkers", "играть в шашки"], ["The roadmap report", "to come down", "приехать, припереться"], ["The roadmap report", "Why did you come down here?", "Почему ты спустился сюда?"], ["The roadmap report", "to acquire points", "приобретать очки"], ["The roadmap report", "to gain points", "набирать очки"], ["WRITING", "Dear Sir/Madam,", "Уважаемый господин/госпожа,"], ["WRITING", "Best regards,", "С наилучшими пожеланиями,"], ["WRITING", "Hi everyone,", "Всем привет,"], ["WRITING", "Hope you are all well.", "Надеюсь, у вас всё хорошо."], ["WRITING", "Cheers,", "Пока! / Всего доброго"], ["WRITING", "Lots of love,", "С любовью,"], ["WRITING", "Best wishes,", "Всего наилучшего,"], ["Getting better", "awful", "ужасный"], ["Getting better", "to save up for sth", "накопить на что-то"], ["Getting better", "neat", "аккуратный"], ["Getting better", "electricity bills", "счета за электричество"], ["Getting better", "be keen on sth", "любить что-то"], ["Getting better", "I’m keen on cooking.", "Я увлекаюсь готовкой."], ["Getting better", "to train", "тренироваться"], ["Getting better", "to develop a technique", "разработать технику"], ["Getting better", "a long way to go", "пройти длинный путь"], ["Getting better", "do a language exchange", "языковой обмен"], ["Getting better", "skilled", "квалифицированный"], ["Getting better", "make a lot of progress", "добиться значительного прогресса"], ["Getting better", "useless", "бесполезный"], ["Getting better", "to try out", "попробовать"], ["Getting better", "make a bit of challenge", "бросить небольшой вызов"], ["Getting better", "do a lot of damage", "нанести небольшой ущерб"], ["Getting better", "make a mess", "устроить беспорядок"], ["Getting better", "make a speech", "произнести речь"], ["Getting better", "make a suggestion", "сделать предложение"], ["Getting better", "make arrangements for sth", "подготовиться к ч-л"], ["Getting better", "make a fortune", "разбогатеть"], ["Getting better", "make mistakes", "делать ошибки"], ["Getting better", "make an effort", "приложить усилия"], ["Getting better", "do research", "провести исследование"], ["Getting better", "do an exam", "сдавать экзамен"], ["Getting better", "do the laundry/ the washing", "постирать вещи"], ["Getting better", "do the washing-up", "вымыть посуду"], ["Getting better", "make good money", "хорошо зарабатывать"], ["Getting better", "do your best", "сделать все возможное"], ["Getting better", "do exercise", "заниматься спортом"], ["Getting better", "main purpose", "главная цель"], ["Getting better", "be completely against sth", "полностью против"], ["Getting better", "spread around", "распространиться"], ["Getting better", "to get back to the basics", "вернуться к привычному"], ["Getting better", "go over sth", "повторять"], ["Getting better", "set goals", "ставить цели"], ["Getting better", "achieve goals", "достигать целей"], ["Getting better", "to have a go at sth", "пробовать"], ["Getting better", "once this course is finished…", "когда, как только"], ["Getting better", "to accept", "согласиться"], ["Getting better", "overnight", "мгновенно"], ["Getting better", "hybrid work models", "гибридный формат работы"], ["Getting better", "a co-working space", "коворкинг"], ["Getting better", "work-life balance", "баланс между работой и личной жизнью"], ["Getting better", "less time-consuming", "меньше времени затрачивается"], ["Getting better", "flute", "флейта"], ["Getting better", "violin", "скрипка"], ["Getting better", "cello", "виолончель"], ["2A Developing your li", "to win votes in an election", "завоевать голоса на выборах"], ["2A Developing your li", "parenting", "воспитание"], ["2A Developing your li", "a phone-in radio show", "радиопередача с прямыми звонками слушателей"], ["2A Developing your li", "What a fix!", "вот это проблема!"], ["2A Developing your li", "be in his/her favour", "в пользу"], ["2A Developing your li", "almost certainly", "почти наверняка"], ["2A Developing your li", "performance-exchanging drugs", "допинг"], ["2A Developing your li", "to be featured", "быть представленным на"], ["2A Developing your li", "to interrupt", "прерывать"], ["2A Developing your li", "founder", "основатель"], ["First days", "to expect", "ожидать"], ["First days", "flexible working hours", "гибкий график работы"], ["First days", "at a particular time", "в определенное время"], ["First days", "a practise fire drill", "учебная пожарная тревога"], ["First days", "desk", "стол рабочий"], ["First days", "formal clothes", "официальная одежда"], ["First days", "union member", "участник профсоюза"], ["First days", "first aid course", "курс оказания первой помощи"], ["First days", "health and safety rules", "правила охраны здоровья и безопасности"], ["First days", "take time off", "взять отгул"], ["First days", "building site", "строительная площадка"], ["First days", "night shifts", "ночные смены"], ["First days", "union representative", "представитель союза"], ["First days", "strict policy", "строгая политика"], ["First days", "casual dress", "повседневная одежда"], ["First days", "department store", "универмаг"], ["First days", "pay rise", "повышение зарплаты"], ["First days", "work security", "гарантия занятости"], ["First days", "work experience", "опыт работы"], ["First days", "sales targets", "планы продаж"], ["First days", "health insurance", "медицинская страховка"], ["First days", "pension scheme", "пенсионная программа"], ["First days", "fashion industry", "индустрия моды"], ["First days", "job market", "рынок труда"], ["First days", "company car", "служебный автомобиль"], ["First days", "lateness policy", "политика опозданий"], ["First days", "on the whole", "в общем и целом"], ["First days", "work-related issues", "рабочие вопросы"], ["First days", "strike", "забастовка (рабочих)"], ["First days", "Judging by her posture, she is confident.", "Судя по её осанке, она уверена в себе."], ["First days", "As for the job they are doing,...", "Что касается работы, которую они делают,..."], ["First days", "access sth through an app", "получать доступ к чему-либо через приложение"], ["First days", "fire/ sack/ dismiss", "увольнять"], ["First days", "make sense to do sth", "адекватно, разумно ч-л сделать"], ["First days", "have a catch-up", "обменяться новостями"], ["First days", "Let’s Facetime sometime.", "Давай как-нибудь созвонимся."], ["First days", "i.e. = that is", "то есть"], ["First days", "recognize", "ценить"], ["First days", "It’s nice when your work is recognized.", "Приятно, когда твою работу признают."], ["First days", "expand", "расширяться"], ["First days", "have a promotion", "повышение"], ["First days", "run the whole business", "управлять"], ["First days", "struggling", "борющийся"], ["First days", "award", "награда"], ["First days", "be made redundant", "быть сокращенным"], ["First days", "be taken over", "быть захваченным (когда одна компания полощает/ выкупает другую)"], ["First days", "apparently", "вероятно"], ["First days", "admin system", "админ. система"], ["IELTS 2", "during a dig", "во время раскопок"], ["IELTS 2", "to conduct an investigation", "провести расследование"], ["IELTS 2", "to require", "требовать"], ["IELTS 2", "main national highway", "главная национальная магистраль"], ["IELTS 2", "to get us thinking", "заставить нас задуматься"], ["IELTS 2", "under the rule", "в соответствии с правилом"], ["IELTS 2", "grave", "могила"], ["IELTS 2", "few clues", "несколько подсказок"], ["IELTS 2", "a powerhouse", "электростанция"], ["IELTS 2", "to seek", "искать"], ["IELTS 2", "precious leads", "драгоценные зацепки"], ["IELTS 2", "subtle", "тонкий"], ["IELTS 2", "in close proximity", "на близком расстоянии"], ["IELTS 2", "farther and farther from", "дальше и дальше от"], ["IELTS 2", "beads", "бусы"], ["IELTS 2", "a sword", "меч"], ["IELTS 2", "a silver button", "серебряная пуговица"], ["IELTS 2", "a merchant", "торговец"], ["IELTS 2", "to support", "поддерживать"], ["IELTS 2", "eventually", "в конце концов"], ["IELTS 2", "tremendous", "огромный"], ["IELTS 2", "to unveil the truth", "открывать правду"], ["IELTS 2", "considerable significance", "значительное значение"], ["IELTS 2", "surely", "несомненно"], ["IELTS 2", "to expand", "расширять"], ["IELTS 2", "responsible", "ответственный"], ["IELTS 2", "the features", "особенности"], ["IELTS 2", "folds in the tissue", "складки на ткани"], ["IELTS 2", "surface", "поверхность"], ["IELTS 2", "brain cells", "клетки мозга"], ["IELTS 2", "skull", "череп"], ["IELTS 2", "to fulfill", "выполнять"], ["IELTS 2", "to emerge", "появляться"], ["IELTS 2", "sequence", "последовательность"], ["IELTS 2", "essential", "существенный"], ["IELTS 2", "to amplify", "усиливать"], ["IELTS 2", "a ferret", "хорек"], ["IELTS 2", "smooth", "гладкий"], ["IELTS 2", "to replicate", "копировать"], ["IELTS 2", "to lend a lot of weight", "придавать большое значение"], ["IELTS 2", "predominant effect", "преобладающий эффект"], ["IELTS 2", "a contributor", "участник"], ["IELTS 2", "intellectual disability", "умственная отсталость"], ["IELTS 2", "take out a mortgage", "взять ипотеку"], ["IELTS 2", "retire", "выйти на пенсию"], ["IELTS 2", "retirement", "пенсия (не деньги)"], ["IELTS 2", "mature", "зрелый, взрослый, осознанный"], ["IELTS 2", "guide", "направлять"], ["IELTS 2", "perspective", "точка зрения, взгляд на что-то"], ["IELTS 3", "facility", "объект"], ["IELTS 3", "to restrict", "ограничивать"], ["IELTS 3", "strengthened", "укрепленный"], ["IELTS 3", "temporarily", "временно"], ["IELTS 3", "wheelchair", "инвалидная коляска"], ["IELTS 3", "nursery", "ясли"], ["IELTS 3", "leather", "кожа"], ["IELTS 3", "restriction", "ограничение"], ["IELTS 3", "marsh", "болото"], ["IELTS 3", "drain", "осушать"], ["IELTS 3", "poverty", "бедность"], ["IELTS 3", "fair", "справедливый"], ["IELTS 3", "rival", "соперник"], ["IELTS 3", "extensive", "обширный"], ["IELTS 3", "to squeeze", "сжимать"], ["IELTS 3", "gain", "выгода"], ["IELTS 3", "stroke", "удар"], ["IELTS 3", "spine", "позвоночник"], ["IELTS 3", "to enable", "включить"], ["IELTS 3", "budding", "многообещающий"], ["IELTS 3", "contribution", "вклад"], ["IELTS 3", "velocity", "скорость"], ["IELTS 3", "to pull out", "вытаскивать"], ["IELTS 3", "unobtrusive", "ненавязчивый"], ["IELTS 3", "cough", "кашель"], ["IELTS 3", "remarkably", "замечательно"], ["IELTS 3", "arguably", "вероятно"], ["IELTS 3", "endurance", "выносливость"], ["IELTS 3", "to replicate", "копировать"], ["IELTS 3", "onward", "далее"], ["IELTS 3", "invasion", "вторжение"], ["IELTS 3", "prosperous", "процветающий"], ["IELTS 3", "merchant", "торговец"], ["IELTS 3", "money-lender", "кредитор"], ["IELTS 3", "accommodation", "размещение"], ["IELTS 3", "tenant", "арендатор"], ["IELTS 3", "compound annual rate", "совокупная годовая ставка"], ["IELTS 3", "to tempt", "искушать"], ["IELTS 3", "explosion", "взрыв"], ["IELTS 3", "and so forth", "и так далее"], ["IELTS 3", "clearly labelled", "с четким обозначением"], ["IELTS 3", "cavern", "пещера"], ["IELTS 3", "paint splash", "брызги красок"], ["IELTS 3", "refreshment", "перерыв на отдых"], ["IELTS 3", "to make seat reservation", "забронировать место"], ["IELTS 3", "fares", "тарифы"], ["IELTS 3", "acclaimed", "признанный"], ["IELTS 3", "end of term", "окончание срока"], ["IELTS 3", "in the meantime", "тем временем"], ["IELTS 3", "hoof", "копыто"], ["IELTS 3", "wheel", "колесо"], ["IELTS 3", "tension", "напряжение"], ["IELTS 3", "sounds effects", "звуковые эффекты"], ["Changing world", "Children play hopscotch in the playground", "игра классики"], ["Changing world", "draw a hopscotch grid with chalk", "мел"], ["Changing world", "climb trees", "лазать по деревьям"], ["Changing world", "tree branches", "ветви"], ["Changing world", "to ride scooters", "кататься на самокатах"], ["Changing world", "to cycle", "кататься на велосипеде"], ["Changing world", "around the neighbourhood", "по окрестности"], ["Changing world", "pedestrian street", "пешеходная улица"], ["Changing world", "arrangements", "договоренности"], ["Changing world", "authority", "авторитет"], ["Changing world", "complicated", "сложный"], ["Changing world", "control", "контролировать"], ["Changing world", "entertain", "развлекать"], ["Changing world", "force", "заставлять"], ["Changing world", "manners", "манеры"], ["Changing world", "trouble", "неприятности"], ["Changing world", "watch over", "присматривать"], ["Changing world", "entertainment", "развлечения"], ["Changing world", "resemble", "быть похожим, напоминать ч-т"], ["Changing world", "own", "иметь, владеть"], ["Changing world", "possess", "обладать"], ["Changing world", "contain", "содержать"], ["Changing world", "fit", "подходить"], ["Changing world", "matter", "значить"], ["Changing world", "owe", "быть должным"], ["Changing world", "suit", "подходить"], ["Changing world", "weigh", "весить"], ["Changing world", "appear", "появляться"], ["Changing world", "doubt", "сомневаться"], ["Changing world", "suppose", "предполагать"], ["Changing world", "State verbs", "глаголы состояния"], ["Develop your reading 2C", "broadcasting", "трансляция"], ["Develop your reading 2C", "content", "контент"], ["Develop your reading 2C", "registered", "зарегистрированный"], ["Develop your reading 2C", "settings", "настройки"], ["Develop your reading 2C", "tool", "инструмент"], ["Develop your reading 2C", "failure", "неудача"], ["Develop your reading 2C", "encourage", "побуждать"], ["Develop your reading 2C", "quit", "уходить"], ["Develop your reading 2C", "circumstances", "обстоятельства"], ["Develop your reading 2C", "narrowcast", "узконаправленный"], ["Develop your reading 2C", "auto deletion", "авто удаление"], ["Develop your reading 2C", "reveal", "раскрывать (тайну)"], ["Develop your reading 2C", "ceases to exist", "перестает существовать"], ["Develop your reading 2C", "aware", "осведомленный"], ["Develop your reading 2C", "self-censorship", "самоцензура"], ["Develop your reading 2C", "anxiety", "тревожность"], ["Develop your reading 2C", "addicted to", "зависимый от"], ["Develop your reading 2C", "unreachable", "недостижимый"], ["Develop your reading 2C", "despite", "несмотря на"], ["Develop your reading 2C", "advertisers", "рекламодатели"], ["Develop your reading 2C", "in a rush", "в спешке"], ["Develop your reading 2C", "to catch up", "пообщаться, обменяться новостями"], ["Develop your reading 2C", "sorry to interrupt you", "извините, что перебиваю"], ["Develop your reading 2C", "to rush off like this", "так спешно уйти"], ["Develop your reading 2C", "I‘ve got to go.", "Мне пора идти."], ["Develop your reading 2C", "I need to get going.", "Мне пора выдвигаться."], ["Develop your reading 2C", "My bus is about to leave.", "Мой автобус вот-вот уйдёт."], ["Develop your reading 2C", "I have an early start tomorrow.", "Мне завтра рано вставать."], ["Places to see", "incredible", "невероятный"], ["Places to see", "scenery", "пейзаж, природа"], ["Places to see", "cave", "пещера"], ["Places to see", "sunbathe", "загорать"], ["Places to see", "climb the steep cliffs", "взбираться на крутые скалы"], ["Places to see", "nature reserve", "природный заповедник"], ["Places to see", "crab-eating birds", "птицы, питающиеся крабами"], ["Places to see", "kayak on the river", "сплав на байдарке"], ["Places to see", "temple", "храм"], ["Places to see", "medieval", "средневековый"], ["Places to see", "ancient remains", "древние останки/ руины (часто городов/ зданий)"], ["Places to see", "ancient cities", "древние города"], ["Places to see", "ancient temples", "древние храмы"], ["Places to see", "guided tour", "экскурсия с гидом"], ["Places to see", "coach tour", "автобусная экскурсия"], ["Places to see", "walking tour", "пешеходная экскурсия"], ["Places to see", "valley", "долина"], ["Places to see", "surrounding landscape", "окружающая природа/ пейзаж"], ["Places to see", "steep path", "крутая тропа"], ["Places to see", "steep hill", "крутой холм"], ["Places to see", "steep cliff", "крутой утес"], ["Places to see", "an amazing landscape", "удивительный ландшафт"], ["Places to see", "zip wire across a waterfall", "спускаться на тарзанке над водопадом"], ["Places to see", "night market", "ночной рынок"], ["Places to see", "an elephant reserve", "заповедник слонов"], ["Places to see", "medieval walls", "средневековые стены"], ["Places to see", "raft down a river", "сплавляться по реке"], ["Places to see", "fortnight", "2 недели"], ["Places to see", "actually", "вообще-то"], ["Places to see", "as long as", "до тех пор пока, если"], ["Places to see", "youth hostel", "молодежный хостел"], ["Places to see", "for a change", "для разнообразия"], ["Places to see", "dam", "дамба, плотина"], ["Places to see", "mosque", "мечеть"], ["Places to see", "bungee jumping", "прыжки с тарзанки"], ["Big issues", "global birth rate", "мировой уровень рождаемости"], ["Big issues", "at risk", "под угрозой"], ["Big issues", "a lot of research", "много исследований"], ["Big issues", "cause", "вызывать / являться причиной чего-либо"], ["Big issues", "invest billions", "вложили миллиарды"], ["Big issues", "can't predict", "нельзя предсказать"], ["Big issues", "invest more in exploring", "вложить больше в изучение"], ["Big issues", "developing solar power", "развитие солнечной энергетики"], ["Big issues", "find a cure for Alzheimer's", "найти лекарство от болезни Альцгеймера"], ["Big issues", "cancer cells", "раковые клеток"], ["Big issues", "climate change", "изменение климата"], ["Big issues", "future earthquakes", "будущие землетрясения"], ["Big issues", "how we will be affected by climate change", "как изменение климата повлияет на нас"], ["Big issues", "identify genes", "идентифицировать гены"], ["Big issues", "new sources of energy", "новые источники энергии"], ["Big issues", "to fall steadily", "неуклонно снижаться"], ["Big issues", "to increase dramatically", "резко расти"], ["Big issues", "the bottom of the oceans", "дно океанов"], ["Big issues", "run out of oil and gas", "истощение запасов нефти и газа"], ["Big issues", "a cure", "лекарство"], ["Big issues", "a clean fuel", "чистое топливо"], ["Big issues", "so far", "пока что"], ["Big issues", "concern", "беспокойство"], ["Big issues", "victim", "жертва"], ["Big issues", "to run a business", "управлять бизнесом"], ["Big issues", "pharmacy", "аптека"], ["Big issues", "polite", "вежливый"], ["Big issues", "to appreciate", "ценить"], ["Big issues", "to persuade", "убеждать"], ["Big issues", "to spoil", "портить"], ["Big issues", "complaints from", "жалобы от"], ["Big issues", "anger grows", "гнев растет"], ["Big issues", "to retire", "уйти на пенсию"], ["Big issues", "believe in", "верить в"], ["Big issues", "invest in", "инвестировать в"], ["Big issues", "participate in", "участвовать в"], ["Big issues", "comment on", "комментировать"], ["Big issues", "concentrate on", "сосредоточиться на"], ["Big issues", "depend on", "зависеть от"], ["Big issues", "congratulate on", "поздравлять с"], ["Big issues", "refer to", "ссылаться на"], ["Big issues", "respond to", "отвечать на"], ["Big issues", "contribute to", "вносить вклад в"], ["Big issues", "approve of", "одобрять"], ["Big issues", "consist of", "состоять из"], ["Big issues", "suffer from", "страдать от"], ["Living abroad", "ways of greeting people", "способы приветствия"], ["Living abroad", "to register with the police", "зарегистрироваться в полиции"], ["Living abroad", "short-term study visa", "краткосрочная учебная виза"], ["Living abroad", "to be aware of sth", "быть в курсе"], ["Living abroad", "an ambulance", "скорая помощь"], ["Living abroad", "an emergency", "чрезвычайная ситуация"], ["Living abroad", "see a doctor with/without an appointment", "по предварительной записи"], ["Living abroad", "contactless credit card", "бесконтактная кредитная карта"], ["Living abroad", "to push it down on the machine", "приложить к автомату"], ["Living abroad", "to enter university", "поступить"], ["Living abroad", "to shake hands", "пожимать руки"], ["Living abroad", "to kiss sb on the cheek", "поцеловать в щеку"], ["Living abroad", "to give each other a hug", "обнимать"], ["Living abroad", "obligation", "обязательство"], ["Living abroad", "permission", "разрешение"], ["Living abroad", "be required to", "необходимо (абсолютное обязательство)"], ["Living abroad", "be not required to", "не обязательно"], ["Living abroad", "be supposed to", "положено (слабое обязательство)"], ["Living abroad", "be not supposed to", "не положено (слабое обязательство)"], ["Living abroad", "ought to", "слабое обязательство"], ["Living abroad", "be allowed to", "разрешение"], ["Living abroad", "be not allowed to", "нет разрешения"], ["Living abroad", "a rule you have broken", "нарушенное правило"], ["Living abroad", "against the law", "противозаконно"], ["Living abroad", "the Tube", "метро (в Лондоне)"], ["Living abroad", "to sing verses of the national anthem", "спеть куплеты государственного гимна"], ["Living abroad", "to access healthcare", "получить доступ к мед обслуживанию"], ["Living abroad", "to swear in public", "ругаться на публике"], ["Living abroad", "to pay a fine", "платить штраф"], ["Living abroad", "to split the bill", "делить счет"], ["Living abroad", "to let everyone off the train", "выпустить всех из поезда"], ["Living abroad", "to respect privacy", "уважать частную жизнь"], ["Living abroad", "to bring the price down", "снизить цену"], ["Living abroad", "to hold hands in public", "держаться за руки на публике"], ["Living abroad", "to blow your nose in public", "сморкаться на публике"], ["Living abroad", "to buy sth in return", "оплатить в следующий раз (для другого)"], ["Living abroad", "a charge for tap water", "плата за воду из-под крана"], ["Living abroad", "truthful", "правдивый"], ["Living abroad", "to claim", "заявлять"], ["Living abroad", "to go on to", "перейти к"], ["Living abroad", "to emphasise", "подчеркнуть"], ["Living abroad", "customs", "таможня"], ["Develop your listening 3C", "to go backwards and forwards between Moscow and Kirov", "ездить туда-сюда между городами"], ["Develop your listening 3C", "for quite a while", "довольно долгое время"], ["Develop your listening 3C", "I kind of regret it", "Я как бы сожалею об этом."], ["Develop your listening 3C", "uncommon for people", "необычно для людей"], ["Develop your listening 3C", "relief", "облегчение"], ["Develop your listening 3C", "to refuse to get out of bed", "отказываться вставать с постели"], ["Develop your listening 3C", "to have a role in society", "играть определенную роль в обществе"], ["Develop your listening 3C", "to make a wish", "загадать желание"], ["Develop your listening 3C", "a lid", "крышка"], ["Develop your listening 3C", "stuff", "материал"], ["Develop your listening 3C", "a steamer", "пароварка"], ["Develop your listening 3C", "I haven’t heard of that before.", "Я раньше об этом не слышал."], ["Develop your listening 3C", "I’ve forgotten the word for it.", "Я забыл слово для этого."], ["Develop your listening 3C", "it stands for", "это означает/ расшифровывается"], ["Develop your listening 3C", "Does that make sense?", "Это имеет смысл? Это понятно?"], ["Develop your listening 3C", "to vote for", "голосовать за"], ["3D WB + exam", "corkscrew", "штопор"], ["3D WB + exam", "basement", "подвал"], ["3D WB + exam", "to give something up", "отказаться от чего-либо"], ["3D WB + exam", "renewable", "возобновляемый"], ["3D WB + exam", "to push for change", "добиваться перемен"], ["3D WB + exam", "to work on", "работать над"], ["3D WB + exam", "spot", "пятно"], ["3D WB + exam", "gold mine", "золотой рудник"], ["3D WB + exam", "go sightseeing", "смотреть достопримечательности"], ["3D WB + exam", "flavours", "вкусовые добавки"], ["3D WB + exam", "frankly speaking", "откровенно говоря"], ["3D WB + exam", "seed", "семя"], ["3D WB + exam", "gooseberry", "крыжовник"], ["3D WB + exam", "tangerine trees", "мандариновые деревья"], ["3D WB + exam", "cultivator", "культиватор"], ["3D WB + exam", "weed remover", "средство для удаления сорняков"], ["3D WB + exam", "appliance", "прибор"], ["3D WB + exam", "honour", "честь"], ["3D WB + exam", "bitterly", "горько"], ["3D WB + exam", "wealthy", "состоятельный"], ["3D WB + exam", "dependants", "зависимые от тебя люди (иждивенцы)"], ["3D WB + exam", "tragedies", "трагедии"], ["3D WB + exam", "at the dawn of", "на заре (чего-то)"], ["3D WB + exam", "rigorous", "строгий"], ["3D WB + exam", "tremendous", "потрясающий"], ["3D WB + exam", "durable", "долговечный"], ["3D WB + exam", "apprenticeship", "ученичество, обучение рабочей профессии"], ["3D WB + exam", "exemplify by", "служить примером"], ["3D WB + exam", "pupilage", "ученичество"], ["3D WB + exam", "commitment", "приверженность"], ["3D WB + exam", "curriculum", "учебный план"], ["3D WB + exam", "monk", "монах"], ["3D WB + exam", "veiled up", "завуалированный"], ["3D WB + exam", "dispute", "спор"], ["3D WB + exam", "to gain", "получить"], ["3D WB + exam", "ecclesiastical", "церковный"], ["3D WB + exam", "secular", "светский"], ["3D WB + exam", "to obey orders", "подчиняться приказам"], ["3D WB + exam", "independent bodies", "независимые органы"], ["3D WB + exam", "to express your ideals", "выражать свои идеалы"], ["3D WB + exam", "enormous", "огромный"], ["3D WB + exam", "devotedly", "преданно"], ["3D WB + exam", "outrageous", "возмутительный"], ["3D WB + exam", "to reach an agreement", "достичь соглашения"], ["3D WB + exam", "to get rid of sth", "избавиться от"], ["3D WB + exam", "observant", "наблюдательный"], ["3D WB + exam", "to take into account", "принимать во внимание"], ["3D WB + exam", "to come into existence", "появиться на свет"], ["3D WB + exam", "destination", "пункт назначения"], ["3D WB + exam", "alongside", "рядом с, вместе с"], ["A big mistake", "spare ticket", "запасной билет"], ["A big mistake", "straightaway", "сразу же"], ["A big mistake", "to rush out", "выбежать из"], ["A big mistake", "ceiling", "потолок"], ["A big mistake", "tray", "поднос"], ["A big mistake", "to trip over", "споткнуться об"], ["A big mistake", "be cross", "быть сердитым"], ["A big mistake", "an ugly cover", "уродливая обложка"], ["A big mistake", "scratch", "царапина"], ["A big mistake", "elbow", "локоть"], ["A big mistake", "to lift up", "подняться"], ["A big mistake", "to flow out", "вытекать наружу"], ["A big mistake", "afterwards", "после этого"], ["A big mistake", "to borrow a car", "взять на прокат машину"], ["A big mistake", "ladder", "лестница (по типу стремянки)"], ["A big mistake", "stairs", "лестница (как в многоквартирном доме)"], ["A big mistake", "steps", "ступени"], ["A big mistake", "tap on", "нажать на"], ["A big mistake", "to press", "давить"], ["A big mistake", "to mix up", "перемешать, смешать"], ["A big mistake", "to slip", "поскользнуться"], ["A big mistake", "to turn up", "появиться"], ["A big mistake", "to install", "устанавливать"], ["A big mistake", "to tick", "отметить галочкой"], ["A big mistake", "to charge", "заряжать"], ["A big mistake", "to spill", "проливать"], ["A big mistake", "refund", "возврат денег"], ["A big mistake", "wheel", "колесо"], ["A big mistake", "plumber", "сантехник"], ["A big mistake", "fix a water pipe", "чинить водопроводную трубу"], ["A big mistake", "clog", "засор"], ["A big mistake", "crack", "трещина"], ["A big mistake", "stain", "пятно"], ["A big mistake", "He might trip over something.", "Он может обо что-то споткнуться."], ["A big mistake", "mower", "косилка"], ["A big mistake", "a person is mowing a lawn", "человек подстригает газон"], ["A big mistake", "cone", "шишка"], ["A big mistake", "run sth over", "переехать через что-то"], ["A big mistake", "anthill", "муравейник"], ["A big mistake", "insect", "насекомое"], ["A big mistake", "like a hedgehog or frog", "еж/лягушка"], ["A big mistake", "the mower could roll over foot/ leg", "газономашинка может переехать через ногу"], ["A big mistake", "flowerbed", "цветочная клумба"], ["A big mistake", "misspell", "ошибиться в написании ч-л"], ["A big mistake", "recipient", "получатель"], ["A big mistake", "to pick smt up", "подобрать ч-л (с земли)"], ["A big mistake", "to bend down", "нагнуться"], ["A big mistake", "burst", "лопнуть"], ["EXAM WRITING", "I hope that these suggestions will be taken into account.", "Надеюсь, эти предложения будут приняты во внимание."], ["Crime and Punishment", "kidnapping", "похищение человека"], ["Crime and Punishment", "blackmail", "шантаж"], ["Crime and Punishment", "bribery", "взяточничество"], ["Crime and Punishment", "burglary", "кража со взломом"], ["Crime and Punishment", "drug dealing", "торговля наркотиками"], ["Crime and Punishment", "fraud", "мошенничество"], ["Crime and Punishment", "hacking", "взлом"], ["Crime and Punishment", "hijacking", "угон самолета"], ["Crime and Punishment", "mugging", "уличный грабеж"], ["Crime and Punishment", "murder", "убийство"], ["Crime and Punishment", "rape", "изнасилование"], ["Crime and Punishment", "robbery", "ограбление"], ["Crime and Punishment", "smuggling", "контрабанда"], ["Crime and Punishment", "stalking", "преследование"], ["Crime and Punishment", "terrorism", "терроризм"], ["Crime and Punishment", "theft", "кража"], ["Crime and Punishment", "vandalism", "вандализм"], ["Crime and Punishment", "to shoot someone dead", "застрелить кого-то"], ["Crime and Punishment", "armed", "вооруженный"], ["Crime and Punishment", "throw paint on sth", "облить краской"], ["Crime and Punishment", "to transfer money", "переводить деньги"], ["Crime and Punishment", "bomb exploded", "бомба взорвалась"], ["Crime and Punishment", "to hold out", "сопротивляться"], ["Crime and Punishment", "attack", "нападение"], ["Crime and Punishment", "gang", "банда"], ["Crime and Punishment", "robber", "грабитель"], ["Crime and Punishment", "thieve", "вор"], ["Crime and Punishment", "trial", "судебный процесс"], ["Crime and Punishment", "victim", "жертва"], ["Crime and Punishment", "witness", "свидетель"], ["Crime and Punishment", "to arrest", "арестовать"], ["Crime and Punishment", "to break into", "проникнуть"], ["Crime and Punishment", "to claim", "заявлять"], ["Crime and Punishment", "to free", "освободить"], ["Crime and Punishment", "to get away", "скрыться"], ["Crime and Punishment", "jewellery worth", "ювелирка на сумму"], ["Crime and Punishment", "badly hurt", "тяжело ранен"], ["Crime and Punishment", "emergency services", "службы ЧС"], ["Crime and Punishment", "jail", "тюрьма"], ["Crime and Punishment", "to lock sb", "запереть"], ["Crime and Punishment", "cycle lane", "велодорожка"], ["Crime and Punishment", "cubs", "детеныши"], ["4C it's not good enough", "to pay off your debt", "выплатить долг"], ["4C it's not good enough", "to sort sth out", "уладить"], ["4C it's not good enough", "gears", "шестеренки"], ["4C it's not good enough", "money-back guarantee", "гарантия возврата денег"], ["4C it's not good enough", "deal", "сделка"], ["4C it's not good enough", "fault", "неисправность"], ["4C it's not good enough", "to turn up", "появляться"], ["4C it's not good enough", "to take sth back", "вернуть"], ["4C it's not good enough", "to exchange", "обменять"], ["4C it's not good enough", "loan", "кредит"], ["4C it's not good enough", "to crack", "взломать/решить проблему"], ["4C it's not good enough", "overcharge", "завысить цену"], ["4C it's not good enough", "undercooked", "недоваренный"], ["4C it's not good enough", "underpaid", "низкооплачиваемый"], ["4C it's not good enough", "overpaid", "переплаченный"], ["4C it's not good enough", "underdeveloped", "слаборазвитый"], ["4C it's not good enough", "overused", "переиспользованный"], ["4C it's not good enough", "underachieve", "не добиваться успеха"], ["4C it's not good enough", "overestimate", "переоценивать"], ["4C it's not good enough", "underestimate", "недооценивать"], ["4C it's not good enough", "She looks defensive.", "Она выглядит так, будто защищается."], ["4C it's not good enough", "frown", "хмуриться"], ["4C it's not good enough", "a mortgage", "ипотека"], ["4C it's not good enough", "the return period has expired", "срок возврата истёк"], ["4C it's not good enough", "receipt", "чек (о покупке)"], ["4C it's not good enough", "It was a final sale item.", "Эта вещь продавалась по акции “финальная цена”."], ["4C it's not good enough", "non-refundable items", "товары, не подлежащие возврату"], ["4C it's not good enough", "to keep sb satisfied", "сохранить удовлетворенность"], ["4C it's not good enough", "It doesn’t seem to matter much", "не иметь большого значения"], ["4C it's not good enough", "disastrous", "губительный"], ["4C it's not good enough", "incredibly well", "невероятно хорошо"], ["4C it's not good enough", "to set off for London", "отправиться в"], ["4C it's not good enough", "a tough job", "тяжелая работа"], ["4C it's not good enough", "spectacular", "впечатляющий"], ["4C it's not good enough", "cliff", "утес"], ["4C it's not good enough", "valley", "долина"], ["4C it's not good enough", "to charge up", "заряжать"], ["4C it's not good enough", "adventure", "приключение"], ["4C it's not good enough", "stunning", "ошеломляющий"], ["4C it's not good enough", "scramble", "карабкаться"], ["4C it's not good enough", "in the shape of", "в форме чего-то"], ["4C it's not good enough", "spacious", "просторный"], ["4C it's not good enough", "to peer at", "присматриваться к"], ["4C it's not good enough", "essential", "важный"], ["4C it's not good enough", "extraordinary", "экстраординарный"], ["4C it's not good enough", "boiling weather", "очень жаркая погода"], ["4C it's not good enough", "exhausted", "измученный"], ["A bright future 5A", "to set up", "основать, создавать"], ["A bright future 5A", "breaking even", "выход на безубыточность"], ["A bright future 5A", "to take over", "перенимать, поглощать"], ["A bright future 5A", "launching", "запуск"], ["A bright future 5A", "to launch", "запускать"], ["A bright future 5A", "to apply for a job", "подавать заявку на работу"], ["A bright future 5A", "to make a loss", "нести убытки"], ["A bright future 5A", "to borrow money", "занимать деньги"], ["A bright future 5A", "newsagents", "газетный киоск"], ["A bright future 5A", "grocery store", "продуктовый магазин"]];
+const MY = 'Мои слова';
+const DAY = 864e5;
+const LS = {
+  get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } },
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+};
+let custom  = LS.get('custom',[]);      // [{t,en,ru}]
+let pending = LS.get('pending',[]);     // [{en,ts}] — без перевода, удаляются через сутки
+let known   = new Set(LS.get('known',[]));
+let mist    = LS.get('mist',{});        // en -> сколько раз ещё надо ответить верно
+let state   = LS.get('state',{topic:'',reverse:false,onlyNew:false});
+LS.set('words',null); localStorage.removeItem('words'); // старый формат больше не нужен
 
-const parse = txt => txt.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
-  const i = l.search(/\s[-–—]\s/); if(i<0) return null;
-  return {en:l.slice(0,i).trim(), ru:l.slice(i).replace(/^\s[-–—]\s/,'').trim()};
-}).filter(Boolean);
+// удаляем просроченные слова без перевода
+const now0=Date.now(); const before=pending.length;
+pending = pending.filter(p=>now0-p.ts<DAY); if(pending.length!==before) LS.set('pending',pending);
 
-let raw = localStorage.getItem('words') || DEFAULT;
-let words = parse(raw);
-let known = new Set(JSON.parse(localStorage.getItem('known')||'[]'));
-let mode = 'cards', idx = 0, flipped = false, onlyUnknown = false, reverse = false;
-const saveKnown = () => localStorage.setItem('known', JSON.stringify([...known]));
+const key = w => w.en.toLowerCase();
+let ALL = [];
+function rebuild(){
+  const seen=new Set(); ALL=[];
+  for(const [t,en,ru] of BASE){ const w={t,en,ru}; ALL.push(w); seen.add(key(w)+'|'+t) }
+  for(const w of custom){ if(!seen.has(key(w)+'|'+w.t)) ALL.push(w) }
+}
+rebuild();
+const topics = () => { const m=new Map(); for(const w of ALL) m.set(w.t,(m.get(w.t)||0)+1); return m };
+const pool = () => state.topic ? ALL.filter(w=>w.t===state.topic) : ALL;
+const uniq = arr => { const s=new Set(); return arr.filter(w=>{const k=key(w); if(s.has(k))return false; s.add(k); return true}) };
+const mistWords = () => uniq(ALL.filter(w=>mist[key(w)]>0));
+const save = () => { LS.set('known',[...known]); LS.set('mist',mist); LS.set('state',state) };
+const addMist = w => { mist[key(w)] = 2; save(); badge() };
+const okMist  = w => { const k=key(w); if(mist[k]){ mist[k]--; if(mist[k]<=0) delete mist[k]; save(); badge() } };
+
 const $ = s => document.querySelector(s), app = $('#app');
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a };
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const sz = s => s.length>140?'xs':s.length>60?'s':s.length>24?'m':'';
+function alertMsg(m){ try{ if(tg && tg.initData) return tg.showAlert(m) }catch(e){} toast(m.split('\n')[0]) }
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1800) }
 
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); mode=b.dataset.m; idx=0; flipped=false; render();
-});
-
-let deck = [];
-function buildDeck(){ deck = shuffle(words.filter(w=>!onlyUnknown||!known.has(w.en))); }
-
-function render(){ mode==='cards'?cards(): mode==='quiz'?quiz(): edit(); }
-
-function cards(){
-  if(!deck.length || idx===0 && !flipped && deck.length!==words.filter(w=>!onlyUnknown||!known.has(w.en)).length) buildDeck();
-  if(!words.length){ app.innerHTML='<div class="done">Нет слов. Добавь их на вкладке «Слова».</div>'; return }
-  if(!deck.length){ app.innerHTML='<div class="done">🎉 Все слова выучены!<br><br><button class="big" id="rs">Начать заново</button></div>';
-    $('#rs').onclick=()=>{known.clear();saveKnown();onlyUnknown=false;buildDeck();idx=0;render()}; return }
-  if(idx>=deck.length){ idx=0; buildDeck(); }
-  const w = deck[idx], front = reverse?w.ru:w.en, back = reverse?w.en:w.ru;
-  app.innerHTML = `
-    <div class="meta"><span>${idx+1} / ${deck.length}</span><span>Выучено: ${known.size} / ${words.length}</span></div>
-    <div class="card-wrap" id="cw"><div class="card ${flipped?'flip':''}" id="card">
-      <div class="face ${sz(front)}"><span>${esc(front)}</span></div><div class="face back ${sz(back)}"><span>${esc(back)}</span></div></div></div>
-    <div class="hint">Нажми на карточку, чтобы перевернуть</div>
-    <div class="row"><button class="no" id="nk">Не знаю</button><button class="ok" id="k">Знаю</button></div>
-    <div class="sw"><label><input type="checkbox" id="rv" ${reverse?'checked':''}> RU → EN</label>
-      <label><input type="checkbox" id="ou" ${onlyUnknown?'checked':''}> только невыученные</label></div>`;
-  $('#cw').onclick=()=>{flipped=!flipped;$('#card').classList.toggle('flip',flipped)};
-  const next=()=>{flipped=false;idx++;render()};
-  $('#k').onclick=()=>{known.add(w.en);saveKnown();deck.splice(idx,1);flipped=false;render()};
-  $('#nk').onclick=()=>{known.delete(w.en);saveKnown();next()};
-  $('#rv').onchange=e=>{reverse=e.target.checked;render()};
-  $('#ou').onchange=e=>{onlyUnknown=e.target.checked;idx=0;buildDeck();render()};
-  // свайп
-  let x0=null; $('#cw').ontouchstart=e=>x0=e.touches[0].clientX;
-  $('#cw').ontouchend=e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; x0=null;
-    if(Math.abs(dx)>60){ e.preventDefault(); dx<0?next():(idx=(idx-1+deck.length)%deck.length,flipped=false,render()) } };
+/* ---------- шапка ---------- */
+let mode='cards', src='topic'; // src: topic | mist
+function fillTopics(){
+  const m=topics(), sel=$('#topic');
+  if(state.topic && !m.has(state.topic)) state.topic='';
+  sel.innerHTML = `<option value="">Все темы · ${uniq(ALL).length}</option>` +
+    [...m].map(([t,n])=>`<option value="${esc(t)}" ${t===state.topic?'selected':''}>${esc(t)} · ${n}</option>`).join('');
+  sel.value=state.topic;
+}
+$('#topic').onchange=e=>{ state.topic=e.target.value; save(); reset(); render() };
+function badge(){
+  const n=mistWords().length, b=document.querySelector('[data-m=mist]');
+  b.innerHTML='Ошибки'+(n?`<span class="badge">${n}</span>`:'');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ tap(); setMode(b.dataset.m) });
+function setMode(m, s='topic'){
+  mode=m; src=s;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x.dataset.m===(src==='mist'?'mist':m)));
+  $('#topicRow').style.display = (m==='edit'||m==='mist'||src==='mist') ? 'none' : '';
+  reset(); render(); scrollTo(0,0);
 }
 
-let qi=0, qScore=0, qOrder=[];
+/* ---------- карточки ---------- */
+let deck=[], idx=0, flipped=false, cTotal=0;
+let qOrder=[], qi=0, qScore=0;
+function reset(){ deck=[]; idx=0; flipped=false; qOrder=[]; qi=0; qScore=0 }
+function srcWords(){ return src==='mist' ? mistWords() : uniq(pool()) }
+function buildDeck(){
+  let w=srcWords(); if(src!=='mist' && state.onlyNew) w=w.filter(x=>!known.has(key(x)));
+  deck=shuffle(w); cTotal=deck.length; idx=0;
+}
+function render(){ ({cards,quiz,mist:mistTab,edit})[mode](); }
+
+function cards(){
+  if(!deck.length && !cTotal) buildDeck();
+  const base=srcWords();
+  if(!base.length){ app.innerHTML= src==='mist'
+      ? `<div class="empty"><b>🎯</b>Ошибок нет — всё повторено!</div><button class="btn main" id="bk">К ошибкам</button>`
+      : `<div class="empty"><b>📭</b>В этой теме пока нет слов</div>`;
+    const bk=$('#bk'); if(bk) bk.onclick=()=>setMode('mist'); return }
+  if(idx>=deck.length){
+    const left=srcWords().filter(x=> src==='mist' ? true : !known.has(key(x))).length;
+    app.innerHTML=`<div class="empty"><b>🎉</b><div class="big">Круг пройден!</div>${src==='mist'?`Осталось ошибок: ${left}`:`Не выучено в теме: ${left}`}</div>
+      <button class="btn main" id="again">Ещё круг</button>${src==='mist'?'<button class="btn" id="bk">К ошибкам</button>':''}`;
+    $('#again').onclick=()=>{ cTotal=0; deck=[]; render() };
+    const bk=$('#bk'); if(bk) bk.onclick=()=>setMode('mist'); return }
+  const w=deck[idx], rev=state.reverse, front=rev?w.ru:w.en, back=rev?w.en:w.ru;
+  const kn=srcWords().filter(x=>known.has(key(x))).length;
+  app.innerHTML = `
+    <div class="meta"><span>${src==='mist'?'Работа над ошибками · ':''}${idx+1} из ${deck.length}</span><span>Выучено ${kn} / ${base.length}</span></div>
+    <div class="bar"><i style="width:${(idx/deck.length*100).toFixed(1)}%"></i></div>
+    <div class="card-wrap" id="cw"><div class="card ${flipped?'flip':''}" id="card">
+      <div class="face ${sz(front)}"><div class="tag">${rev?'Русский':'English'}${mist[key(w)]?' · ошибка':''}</div><div class="txt">${esc(front)}</div></div>
+      <div class="face back ${sz(back)}"><div class="tag">${rev?'English':'Русский'}</div><div class="txt">${esc(back)}</div></div></div></div>
+    <div class="hint">Нажми на карточку, чтобы перевернуть · свайп — листать</div>
+    <div class="row"><button class="btn no" id="nk">Не знаю</button><button class="btn ok" id="k">Знаю</button></div>
+    ${src==='mist'?'<button class="btn" id="bk">← К ошибкам</button>':`
+    <div class="chips">
+      <button class="chip ${rev?'on':''}" id="rv">RU → EN</button>
+      <button class="chip ${state.onlyNew?'on':''}" id="ou">Только невыученные</button>
+    </div>`}`;
+  $('#cw').onclick=()=>{ flipped=!flipped; $('#card').classList.toggle('flip',flipped); tap() };
+  const next=()=>{ flipped=false; idx++; render() };
+  $('#k').onclick=()=>{ known.add(key(w)); okMist(w); save(); haptic('success'); next() };
+  $('#nk').onclick=()=>{ known.delete(key(w)); addMist(w); save(); haptic('warning'); next() };
+  if(src==='mist') $('#bk').onclick=()=>setMode('mist');
+  else{
+    $('#rv').onclick=()=>{ state.reverse=!state.reverse; save(); flipped=false; render() };
+    $('#ou').onclick=()=>{ state.onlyNew=!state.onlyNew; save(); cTotal=0; deck=[]; render() };
+  }
+  let x0=null,y0=null; const cw=$('#cw');
+  cw.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};
+  cw.ontouchend=e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else if(idx>0){ idx--; flipped=false; render() } } };
+}
+
+/* ---------- тест ---------- */
 function quiz(){
-  if(words.length<4){ app.innerHTML='<div class="done">Для теста нужно минимум 4 слова.</div>'; return }
-  if(!qOrder.length||qi===0&&qScore===0&&qOrder.length!==words.length) qOrder=shuffle(words);
+  const base=srcWords(), all=uniq(ALL);
+  if(!base.length){ app.innerHTML= src==='mist'
+      ? `<div class="empty"><b>🎯</b>Ошибок нет!</div><button class="btn main" id="bk">К ошибкам</button>`
+      : `<div class="empty"><b>📭</b>В этой теме пока нет слов</div>`;
+    const bk=$('#bk'); if(bk) bk.onclick=()=>setMode('mist'); return }
+  if(!qOrder.length){ qOrder=shuffle(base).slice(0, src==='mist'?base.length:20); qi=0; qScore=0 }
   if(qi>=qOrder.length){
-    app.innerHTML=`<div class="done">Результат: ${qScore} / ${qOrder.length}<br><br><button class="big" id="again">Ещё раз</button></div>`;
-    $('#again').onclick=()=>{qi=0;qScore=0;qOrder=shuffle(words);render()}; return }
+    const pct=Math.round(qScore/qOrder.length*100);
+    app.innerHTML=`<div class="empty"><b>${pct>=80?'🏆':pct>=50?'💪':'📚'}</b><div class="big">${qScore} из ${qOrder.length}</div>
+      ${pct>=80?'Отлично!':pct>=50?'Неплохо, ещё чуть-чуть':'Ошибки сохранены — повтори их во вкладке «Ошибки»'}</div>
+      <button class="btn main" id="again">Ещё раз</button>
+      ${mistWords().length?`<button class="btn" id="tm">Работа над ошибками (${mistWords().length})</button>`:''}`;
+    if(pct>=80) confetti();
+    $('#again').onclick=()=>{ qOrder=[]; render() };
+    const tm=$('#tm'); if(tm) tm.onclick=()=>setMode('quiz','mist'); return }
   const w=qOrder[qi], toRu=Math.random()<.5;
-  const wrong=shuffle(words.filter(x=>x!==w)).slice(0,3);
-  const opts=shuffle([w,...wrong]);
-  app.innerHTML=`<div class="meta"><span>${qi+1} / ${qOrder.length}</span><span>Верно: ${qScore}</span></div>
-    <div class="q ${(toRu?w.en:w.ru).length>50?'s':''}">${esc(toRu?w.en:w.ru)}</div>
-    <div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(toRu?o.ru:o.en)}</button>`).join('')}</div>`;
+  const same=uniq(pool()).filter(x=>key(x)!==key(w));
+  const others=(same.length>=3?same:all.filter(x=>key(x)!==key(w)));
+  const opts=shuffle([w,...shuffle(others).slice(0,3)]);
+  const ask=toRu?w.en:w.ru;
+  app.innerHTML=`<div class="meta"><span>${src==='mist'?'Работа над ошибками · ':''}${qi+1} из ${qOrder.length}</span><span>Верно: ${qScore}</span></div>
+    <div class="bar"><i style="width:${(qi/qOrder.length*100).toFixed(1)}%"></i></div>
+    <div class="hint">${toRu?'Выбери перевод':'Как это по-английски?'}</div>
+    <div class="q ${ask.length>50?'s':ask.length>24?'m':''}">${esc(ask)}</div>
+    <div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(toRu?o.ru:o.en)}</button>`).join('')}</div>
+    ${src==='mist'?'<button class="btn" id="bk">← К ошибкам</button>':''}`;
+  if(src==='mist') $('#bk').onclick=()=>setMode('mist');
   document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
     const ok=opts[b.dataset.i]===w;
     document.querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true; if(opts[i]===w)x.classList.add('right')});
-    if(ok){qScore++;haptic('success');confetti()}else{b.classList.add('wrong');haptic('error');angry()}
-    setTimeout(()=>{qi++;render()},ok?600:1400);
+    if(ok){ qScore++; okMist(w); haptic('success'); confetti() }
+    else  { b.classList.add('wrong'); addMist(w); haptic('error'); angry() }
+    setTimeout(()=>{qi++;render()},ok?700:1500);
   });
 }
 
+/* ---------- ошибки ---------- */
+function mistTab(){
+  const list=mistWords();
+  if(!list.length){ app.innerHTML=`<div class="empty"><b>🎯</b><div class="big">Ошибок нет</div>
+      Когда ответишь неверно в тесте или нажмёшь «Не знаю», слово появится здесь.<br>Слово уходит из ошибок после двух верных ответов подряд.</div>`; return }
+  app.innerHTML=`<div class="big">Работа над ошибками</div>
+    <div class="hint">${list.length} ${pl(list.length,'слово','слова','слов')} · чтобы убрать слово, ответь на него верно 2 раза</div>
+    <div class="row"><button class="btn main" id="mc">Карточки</button><button class="btn main" id="mq">Тест</button></div>
+    <div class="list">${list.map(w=>`<div class="item"><div class="w"><div>${esc(w.en)}</div><div>${esc(w.ru)}</div></div>
+      <span class="cnt">${'●'.repeat(mist[key(w)])}</span><button class="x" data-k="${esc(key(w))}" title="Убрать">✕</button></div>`).join('')}</div>`;
+  $('#mc').onclick=()=>setMode('cards','mist');
+  $('#mq').onclick=()=>setMode('quiz','mist');
+  document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{ delete mist[b.dataset.k]; save(); badge(); render() });
+}
+const pl=(n,a,b,c)=>{n%=100; if(n>10&&n<20)return c; n%=10; return n===1?a:n>1&&n<5?b:c};
+
+/* ---------- слова: умная вставка ---------- */
+const CYR=/[а-яё]/i, LAT=/[a-z]/i;
+function parseLine(l){
+  l=l.replace(/^[\s•·\-–—*\d.)]+(?=\S)/,'').replace(/\s+/g,' ').trim();
+  if(!l || !LAT.test(l)) return null;
+  // явные разделители
+  let m=l.match(/^(.+?)\s*(?:\s[-–—=]\s|\t|[–—]|:\s|\s-\s?|\s?-\s)\s*(.+)$/);
+  if(m && CYR.test(m[2]) && !CYR.test(m[1])) return {en:m[1].trim(),ru:m[2].trim()};
+  if(m && CYR.test(m[1]) && !CYR.test(m[2])) return {en:m[2].trim(),ru:m[1].trim()};
+  // без разделителя: латиница, потом кириллица ("apple яблоко")
+  const i=l.search(CYR);
+  if(i>0 && !CYR.test(l.slice(0,i))){
+    const en=l.slice(0,i).replace(/[\s\-–—:=,;]+$/,'').trim(), ru=l.slice(i).trim();
+    if(en && LAT.test(en)) return {en,ru};
+  }
+  if(i===0){ const j=l.search(LAT); const ru=l.slice(0,j).replace(/[\s\-–—:=,;]+$/,'').trim(), en=l.slice(j).trim();
+    if(ru && !CYR.test(en)) return {en,ru} }
+  if(!CYR.test(l)) return {en:l.replace(/[\s\-–—:=]+$/,'').trim(),ru:''};
+  return null;
+}
 function edit(){
-  app.innerHTML=`<div class="hint">Одно слово на строку: <b>слово - перевод</b>. Можно просто вставить весь список из Google Docs.</div>
-    <textarea id="ta">${esc(raw)}</textarea>
-    <button class="big" id="sv">Сохранить (${words.length} слов)</button>
-    <button class="big" id="rst" style="background:var(--sec);color:var(--text)">Сбросить прогресс</button>`;
-  $('#sv').onclick=()=>{ raw=$('#ta').value; const p=parse(raw); if(!p.length){alert('Не нашла слов. Формат: слово - перевод');return}
-    localStorage.setItem('words',raw); words=p; deck=[]; qOrder=[]; idx=0; haptic('success');
-    $('#sv').textContent='Сохранено: '+p.length+' слов ✓'; };
-  $('#rst').onclick=()=>{known.clear();saveKnown();deck=[];idx=0;$('#rst').textContent='Готово ✓'};
+  const left=p=>{ const h=Math.max(0,Math.ceil((DAY-(Date.now()-p.ts))/36e5)); return h+' ч' };
+  app.innerHTML=`
+    ${pending.length?`<div class="warn">⚠️ <b>Нет перевода у ${pending.length} ${pl(pending.length,'слова','слов','слов')}.</b> Впиши перевод — иначе через сутки они удалятся.</div>
+    <div class="list">${pending.map((p,i)=>`<div class="item"><div class="w"><div>${esc(p.en)} <span class="hint">· удалится через ${left(p)}</span></div>
+      <input type="text" placeholder="перевод" data-p="${i}"></div><button class="x" data-d="${i}">✕</button></div>`).join('')}</div>
+    <button class="btn main" id="sp">Сохранить переводы</button>`:''}
+    <h3>Добавить слова</h3>
+    <div class="hint" style="text-align:left">Вставь что угодно: каждое слово с новой строки. Подойдёт «apple - яблоко», «apple — яблоко», «apple: яблоко» и даже просто «apple яблоко». Слова без перевода попадут в список выше.</div>
+    <textarea id="ta" placeholder="terrible - ужасный&#10;packed забитый&#10;canteen"></textarea>
+    <input type="text" id="tp" placeholder="Тема (необязательно)" value="${esc(state.lastTopic||MY)}">
+    <button class="btn main" id="sv">Добавить</button>
+    ${custom.length?`<h3>Мои слова · ${custom.length}</h3>
+    <div class="list">${custom.slice().reverse().slice(0,50).map((w,i)=>`<div class="item"><div class="w"><div>${esc(w.en)}</div><div>${esc(w.ru)} · ${esc(w.t)}</div></div>
+      <button class="x" data-c="${custom.length-1-i}">✕</button></div>`).join('')}</div>`:''}
+    <h3>Прогресс</h3>
+    <div class="row"><button class="btn" id="rk">Сбросить «выучено»</button><button class="btn" id="rm">Очистить ошибки</button></div>`;
+  $('#sv').onclick=()=>{
+    const t=($('#tp').value.trim()||MY); state.lastTopic=t; save();
+    let added=0, noTr=0; const have=new Set(ALL.map(w=>key(w)+'|'+w.t));
+    for(const line of $('#ta').value.split(/\n/)){
+      const r=parseLine(line); if(!r) continue;
+      if(!r.ru){ if(!pending.some(p=>p.en.toLowerCase()===r.en.toLowerCase())){ pending.push({en:r.en,ts:Date.now(),t}); noTr++ } continue }
+      const w={t,en:r.en,ru:r.ru}; if(have.has(key(w)+'|'+t)) continue; have.add(key(w)+'|'+t); custom.push(w); added++;
+    }
+    LS.set('custom',custom); LS.set('pending',pending); rebuild(); fillTopics(); haptic('success');
+    const msg=`Добавлено: ${added}`+(noTr?` · без перевода: ${noTr}`:'');
+    render();
+    if(noTr) alertMsg(`${msg}\n\nУ ${noTr} ${pl(noTr,'слова','слов','слов')} нет перевода. Впиши перевод выше, иначе через сутки они удалятся.`);
+    else toast(msg);
+  };
+  const sp=$('#sp'); if(sp) sp.onclick=()=>{
+    let n=0; document.querySelectorAll('[data-p]').forEach(inp=>{ const v=inp.value.trim(); if(!v) return; const p=pending[+inp.dataset.p];
+      custom.push({t:p.t||MY,en:p.en,ru:v}); p.done=1; n++ });
+    pending=pending.filter(p=>!p.done); LS.set('custom',custom); LS.set('pending',pending); rebuild(); fillTopics(); toast('Сохранено: '+n); render();
+  };
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ pending.splice(+b.dataset.d,1); LS.set('pending',pending); render() });
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ custom.splice(+b.dataset.c,1); LS.set('custom',custom); rebuild(); fillTopics(); render() });
+  $('#rk').onclick=()=>{ if(confirm('Сбросить отметки «выучено»?')){ known.clear(); save(); toast('Готово') } };
+  $('#rm').onclick=()=>{ if(confirm('Очистить список ошибок?')){ mist={}; save(); badge(); toast('Готово') } };
 }
 
-const sz=s=>s.length>140?'xs':s.length>60?'s':s.length>25?'m':'';
-function fx(html,ms){ const d=document.createElement('div'); d.className='fx'; d.innerHTML=html; document.body.appendChild(d); setTimeout(()=>d.remove(),ms); }
+/* ---------- эффекты ---------- */
+function fx(html,ms){ const d=document.createElement('div'); d.className='fx'; d.innerHTML=html; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
 function confetti(){ const c=['#ff3b30','#ff9500','#ffcc00','#34c759','#2f80ed','#af52de','#ff2d92']; let s='';
   for(let i=0;i<90;i++) s+=`<i class="conf" style="left:${Math.random()*100}%;background:${c[i%c.length]};animation-duration:${1.3+Math.random()*1.2}s;animation-delay:${Math.random()*.35}s;transform:rotate(${Math.random()*360}deg)"></i>`;
-  fx(s,3200); }
+  fx(s,3200) }
 function angry(){ const e=['😡','🤬','😠','😤','👿']; let s='';
   for(let i=0;i<9;i++) s+=`<span class="ang" style="left:${5+Math.random()*85}%;top:${10+Math.random()*75}%;font-size:${34+Math.random()*34}px;animation-delay:${Math.random()*.12}s">${e[i%e.length]}</span>`;
-  fx(s,750); app.classList.add('shake'); setTimeout(()=>app.classList.remove('shake'),450); }
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-render();
+  fx(s,750); app.classList.add('shake'); setTimeout(()=>app.classList.remove('shake'),450) }
+
+fillTopics(); badge(); render();
+if(pending.length) setTimeout(()=>{ const m=`У ${pending.length} ${pl(pending.length,'слова','слов','слов')} нет перевода. Впиши его во вкладке «Слова», иначе через сутки они удалятся.`;
+  alertMsg(m) },400);
 </script>
 </body>
 </html>
