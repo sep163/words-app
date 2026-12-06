@@ -56,6 +56,13 @@ main>*{flex-shrink:0}
 .btn.main{background:var(--accent);color:var(--accent-text)}
 .btn:active,.opts button:active,.chip:active{transform:scale(.97)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.dirs{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.dir{display:flex;align-items:center;gap:14px;padding:18px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left}
+.dir .ic{font-size:30px;line-height:1}
+.dir b{display:block;font-size:18px}
+.dir span{color:var(--hint);font-size:14px}
+.dir.last{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.link{border:0;background:transparent;color:var(--accent);font-size:15px;font-weight:600;padding:8px}
 .chip{border:1px solid var(--line);background:transparent;border-radius:20px;padding:7px 12px;font-size:14px;color:var(--hint)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 /* quiz */
@@ -183,8 +190,8 @@ function setMode(m, s='topic'){
 
 /* ---------- карточки ---------- */
 let deck=[], idx=0, flipped=false, cTotal=0;
-let qOrder=[], qi=0, qScore=0;
-function reset(){ deck=[]; idx=0; flipped=false; qOrder=[]; qi=0; qScore=0 }
+let qOrder=[], qi=0, qScore=0, qStarted=false;
+function reset(){ deck=[]; idx=0; flipped=false; qOrder=[]; qi=0; qScore=0; qStarted=false }
 function srcWords(){ return src==='mist' ? mistWords() : uniq(pool()) }
 function buildDeck(){
   let w=srcWords(); if(src!=='mist' && state.onlyNew) w=w.filter(x=>!known.has(key(x)));
@@ -242,17 +249,31 @@ function quiz(){
       ? `<div class="empty"><b>🎯</b>Ошибок нет!</div><button class="btn main" id="bk">К ошибкам</button>`
       : `<div class="empty"><b>📭</b>В этой теме пока нет слов</div>`;
     const bk=$('#bk'); if(bk) bk.onclick=()=>setMode('mist'); return }
+  if(!qStarted){
+    const d=state.qdir||'en', n=Math.min(base.length, src==='mist'?base.length:20);
+    const DIRS=[['en','🇬🇧 → 🇷🇺','С английского на русский','Видишь английское слово — выбираешь перевод'],
+                ['ru','🇷🇺 → 🇬🇧','С русского на английский','Видишь русское слово — выбираешь английское'],
+                ['mix','🔀','Вперемешку','Направление меняется случайно']];
+    app.innerHTML=`<div class="big">${src==='mist'?'Тест по ошибкам':'Тест'}</div>
+      <div class="hint">${src==='mist'?'':esc(state.topic||'Все темы')+' · '}${n} ${pl(n,'вопрос','вопроса','вопросов')} · выбери направление</div>
+      <div class="dirs">${DIRS.map(([k,ic,t,s])=>`<button class="dir ${k===d?'last':''}" data-d="${k}"><span class="ic">${ic}</span><div><b>${t}</b><span>${s}</span></div></button>`).join('')}</div>
+      ${src==='mist'?'<button class="btn" id="bk">← К ошибкам</button>':''}`;
+    document.querySelectorAll('.dir').forEach(b=>b.onclick=()=>{ state.qdir=b.dataset.d; save(); qStarted=true; qOrder=[]; tap(); render() });
+    const bk=$('#bk'); if(bk) bk.onclick=()=>setMode('mist');
+    return }
   if(!qOrder.length){ qOrder=shuffle(base).slice(0, src==='mist'?base.length:20); qi=0; qScore=0 }
   if(qi>=qOrder.length){
     const pct=Math.round(qScore/qOrder.length*100);
     app.innerHTML=`<div class="empty"><b>${pct>=80?'🏆':pct>=50?'💪':'📚'}</b><div class="big">${qScore} из ${qOrder.length}</div>
       ${pct>=80?'Отлично!':pct>=50?'Неплохо, ещё чуть-чуть':'Ошибки сохранены — повтори их во вкладке «Ошибки»'}</div>
       <button class="btn main" id="again">Ещё раз</button>
+      <button class="btn" id="chd">Сменить направление</button>
       ${mistWords().length?`<button class="btn" id="tm">Работа над ошибками (${mistWords().length})</button>`:''}`;
     if(pct>=80) confetti();
     $('#again').onclick=()=>{ qOrder=[]; render() };
+    $('#chd').onclick=()=>{ qStarted=false; qOrder=[]; render() };
     const tm=$('#tm'); if(tm) tm.onclick=()=>setMode('quiz','mist'); return }
-  const w=qOrder[qi], toRu=Math.random()<.5;
+  const w=qOrder[qi], dir=state.qdir||'en', toRu = dir==='en' ? true : dir==='ru' ? false : Math.random()<.5;
   const same=uniq(pool()).filter(x=>key(x)!==key(w));
   const others=(same.length>=3?same:all.filter(x=>key(x)!==key(w)));
   const opts=shuffle([w,...shuffle(others).slice(0,3)]);
@@ -262,8 +283,10 @@ function quiz(){
     <div class="hint">${toRu?'Выбери перевод':'Как это по-английски?'}</div>
     <div class="q ${ask.length>50?'s':ask.length>24?'m':''}">${esc(ask)}</div>
     <div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(toRu?o.ru:o.en)}</button>`).join('')}</div>
+    <button class="link" id="chd">⇄ ${dir==='en'?'EN → RU':dir==='ru'?'RU → EN':'Вперемешку'} · сменить</button>
     ${src==='mist'?'<button class="btn" id="bk">← К ошибкам</button>':''}`;
   if(src==='mist') $('#bk').onclick=()=>setMode('mist');
+  $('#chd').onclick=()=>{ qStarted=false; qOrder=[]; render() };
   document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
     const ok=opts[b.dataset.i]===w;
     document.querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true; if(opts[i]===w)x.classList.add('right')});
