@@ -53,7 +53,7 @@ const tg = window.Telegram && Telegram.WebApp;
 if (tg){ tg.ready(); tg.expand(); }
 const haptic = t => { try{ tg.HapticFeedback.notificationOccurred(t) }catch(e){} };
 
-// Слова по умолчанию (пример). Свои слова: вкладка «Слова» -> вставить -> Сохранить.
+// Слова по умолчанию (из таблицы Ани). Свои слова: вкладка «Слова» -> вставить -> Сохранить.
 const DEFAULT = `terrible - ужасный
 packed - забитый
 decent - приличный
@@ -66,7 +66,1003 @@ in advance - заранее
 canteen - столовая
 to meet - знакомиться
 a Lebanese place - ливанский ресторан
-quite often - довольно часто`;
+quite often - довольно часто
+stuff apart from - что-то, отличное от
+to clarify - уточнить
+in the square - на площади
+office party - корпоратив
+to tell the truth - говорить правду
+true - настоящий
+close to the beach - близко
+next to the beach - рядом
+queue - очередь
+It takes me an hour to get to uni. - занимать (время)
+the rest - остальные
+discount - скидка
+It took us ages to decide. - Нам потребовалась “вечность”, чтобы решить.
+almost - почти
+to introduce me (to sb) - представить меня (кому-то)
+if no one else minds - если никто не возражает
+to suit everyone - всем подходит
+to get the order wrong - перепутать заказ
+to put up the prices - поднять цены
+to feel quite ill - чувствую себя приболевшим
+owner - владелец
+What a shame! - Как жаль!
+lamb dish - блюдо из баранины
+strongly flavoured - с ярко выраженным вкусом
+extremely crowded - чрезвычайно многолюдно
+to share - делиться
+main course - основное блюдо
+ham - ветчина
+honestly - честно говоря
+I almost cried. - Я чуть не заплакал.
+the news - новости
+That’s it! - Точно!
+good value - хорошее соотношение цены и качества
+pound - фунт
+fancy - хотеть
+on the high street - на центральной улице
+It is called “Cheese”. - называется
+to arrange a party - организовать вечеринку
+requests - запросы
+work-related - связанный с работой
+grateful - благодарный
+recent - недавний
+staff - персонал
+to confirm - подтверждать
+annual - ежегодный
+confirmation -  подтверждение
+whatever - что угодно
+to be back asap - вернуться как можно быстрее
+ahead of time - раньше времени
+lights - гирлянды
+a day off - выходной
+holiday - отпуск
+to compare - сравнивать
+features - особенности
+high chair - стул для кормления
+facing away from the road - лицом в сторону от дороги
+slightly - слегка
+initial - первоначальный
+if you can make it - сможете ли вы придти
+it is common for people… - это является обычным для людей
+It was freezing. - Было холодно.
+tiny - крошечный
+a rough area - неспокойный район
+surrounded by sth - окруженный чем-то
+field - поле
+to move out - съезжать
+to move away - уезжать
+from the area - из района
+landlord - домовладелец
+to put up the rent - повысить арендную плату
+good condition - хорошее состояние
+lively - оживленный
+a slightly safer neighborhood - немного более безопасный район
+covering - покрытие
+storage - место хранения
+to knock (a building) down - сносить
+to repair - ремонтировать
+to put in central heating - подключить центральное отопление
+the basement - подвал
+to keep sth clean and tidy - поддерживать чистоту и порядок
+to move in with sb - переезжать к кому-то
+to share the cost - делить расходы
+originally -  первоначально
+on the edge of - на окраине
+even more - ещё более
+ended up in a terrible condition - оказалось в ужасном состоянии
+eventually - в конце концов
+a couple of minutes - несколько минут
+quite noisy - довольно шумно
+quiet - тишина
+sidewalk - тротуар
+factory - фабрика
+stairs - лестница
+terraced houses - дома ленточной застройки
+empty - пустой
+lorry - грузовик
+van - фургон
+to redecorate - сделать ремонт
+to relocate - переехать на другое место жительства
+noisy - шумный
+neighbors - соседи
+unsafe - небезопасный
+village - деревня
+fortune - состояние (материальное)
+messy - грязный, беспорядочный
+fair - справедливый
+a spare bed - лишняя/ дополнительная кровать
+shape - форма
+magnificent - величественный
+impressive - впечатляющий
+unique - уникальный
+in the suburbs - в пригороде
+originally - сначала, изначально
+move to the suburbs - переехать жить в пригород
+urban redevelopment - перепланировка города
+presenter - ведущий программы
+make some requests - попросить о чем-то
+a degree in… - степень в области (высшее образование)
+to attract attention - привлекать внимание
+to develop a style - разрабатывать стиль
+new and different ways - новые и непохожие способы
+competition - соревнование, конкуренция
+rarely - редко
+to remain - оставаться
+tower - башня
+tourist attractions - достопримечательности
+at least - как минимум
+curve - кривая, изгиб
+to look at sth - знакомиться с ч-л, изучать ч-л
+though - хотя, однако
+think - thought - думать, считать
+association - ассоциация
+feel - думать
+before long - вскоре
+Beijing - Пекин
+Denmark - Дания
+said - сказал
+a heart attack - инфаркт
+for many years to come - еще долгие-долгие годы
+very few - очень мало
+notice - замечать
+common - распространенный
+dictionary - словарик
+to stay up late - не ложиться спать допоздна
+recently - недавно
+to tidy up - прибраться
+to go out - выходить гулять, развлекаться
+to go on - продолжать
+in a row - подряд
+to get stuck in traffic - застрять в пробке
+it was worth it - оно того стоило
+go out for dinner/ a walk/ a coffee - пойти куда-нибудь поужинать
+to queue to get into a restaurant/ museum/ cafe - встать в очередь, чтобы зайти к-л
+I got talking to some friends online - заболтался
+I could rely on you - полагаться на
+I get on with everyone - найти общий язык
+Can you pass the message on to Jan? - передать дальше
+to hang on - подождать
+Things can't go on like this - продолжать
+I'll pick you up from your hotel - забрать
+to hurry up - торопиться
+to give up - сдаваться
+to bark - лаять
+to expect - ожидать
+quite violent - довольно жестокий
+a night owl - “сова”
+an early bird - “жаворонок”
+broken vows - нарушенные обещания
+vow - обещание, клятва
+to throw a party - устроить праздник
+the other night - на днях, как-то вечером
+afterwards - впоследствии
+right away - немедленно
+to go on sale - поступить в продажу
+to find on my own - найти самостоятельно
+I was dancing for hours - часами
+to get to bed until the morning - до утра
+nearly miss flight back home - чуть не опоздать
+day/ night shift - смена
+evidence - доказательства
+to struggle - бороться
+higher rates of heart disease - более высокие показатели сердечно-сосудистых заболеваний
+to suffer from - страдать от
+heart/brain aging - старение
+at night - ночью
+light - lit - lit - зажигать
+suddenly - внезапно
+a matter of choice - вопрос (личного) выбора
+rather than - вместо того, чтобы
+whether - ли
+compare - сравнивать
+compared to - по сравнению с
+sign - знак, признак
+rush - бежать, торопиться
+obviously - очевидно
+concern - беспокоить
+catch up on sth - “догонять”, наверстывать упущенное
+escape the crowd - сбежать от толпы
+my kind of place - место в моем вкусе
+either way - в любом случае
+rather - скорее
+If it was just up to me - если бы это зависело только от меня
+to be stuck in one place - застрять на одном месте
+run the place - управлять местом
+sunbathe - загорать
+either… or… -  либо, либо
+tower - башня
+on an island - на острове
+He is trekking in the mountains. - ходьба по пересеченной местности
+snow-capped mountains - заснеженные горы
+whereas - а, но
+natural reserve - заповедник
+go backpacking - с рюкзаком
+go on a city break - съездить посмотреть другой город
+i would rather be - я бы предпочел быть
+cabin - каюта
+cottage - коттедж
+guesthouse - гостевой дом
+inn - гостиница
+self-catering flat - квартира с собственной кухней
+journey - путешествие
+round trip - круговой рейс
+package holiday - отпуск “всё включено”
+voyage - путешествие
+ramble - бродить
+trek - путешествие
+ferry - паром
+crossing - переход/переправа
+on foot - пешком
+holiday-maker - отдыхающий
+sightseer - экскурсант
+courier - курьер
+host(ess) - хост
+steward(ess) - стюард
+customs officer - сотрудник таможни
+coach driver - водитель автобуса
+porter - носильщик
+receptionist - администратор
+ticket officer - билетный кассир
+travel agent - турагент
+bus stop - остановка
+bus station - автовокзал
+taxi rank - стоянка такси
+arrivals - прибытие
+departure - отправление
+departure lounge - зал отправления
+harbour - гавань
+abroad - за границей
+overseas - за рубежом
+backpack - рюкзак
+holdall - дорожная сумка
+luggage - багаж
+suitcase - чемодан
+trolley - тележка
+board card/ boarding pass - посадочный талон
+cheques - чеки
+foreign currency - иностранная валюта
+plan an itinerary - спланировать маршрут
+book a holiday/flight - забронировать
+reserve a seat/room - зарезервировать
+depart from - выезжать из
+set off - отправляться
+set out - отправиться в путь
+land in Moscow - приземлиться в Москве
+check in - зарегистрироваться в гостинице
+check out - выезд из гостиницы
+do some/go sightseeing - посмотреть достопримечательности
+pay a bill - оплатить счет
+run out of petrol/money - закончился бензин/деньги
+caravan - дом на колесах
+getting around the problem - обход проблемы, ее решение
+unforeseen outcomes - непредвиденные результаты
+to set up - подготовить
+the main driver - главный фактор
+for decades - на протяжении десятилетий
+to flush out - избавиться от
+to roast the turkey - жарить индейку
+to feast - пировать
+home is equipped - дом оборудован
+to stir up side dishes - приготовление гарниров
+clean-up time - время уборки
+electric/gas stove - плита
+wood stove - дровяная печь
+treated with flame - обработанный пламенем
+to spread - распространять
+to release - освобождать
+compared to - в сравнении с
+evidence - доказательства
+studies have linked - исследования показали
+to raise awareness - повысить осведомленность
+skin irritation - кожное раздражение
+dust - пыль
+trade-off - компромисс
+portable - портативный
+study - исследование
+observe - заметить (= сказать)
+a new perspective on sth - новый взгляд на что-то
+the vast majority of sth - подавляющее большинство
+exposure - подвергаться воздействию чего-то
+to harm health - вредить здоровью
+to conduct experiments - проводить эксперименты
+to get affected - попасть под влияние
+to stay away from - держаться подальше от
+pioneer - первопроходец
+to leave behind - оставить позади
+to perform a task - выполнить задание
+rapidly - быстро
+consistently - последовательно
+pottery - керамика
+multiple - множественный
+to accomplish - выполнить
+to involve - привлекать (во что-то)
+tedious - утомительный
+painstakingly - кропотливо
+a fraction of the time - малая часть времени
+consistency - последовательность
+feasibility of using a computer - целесообразность
+the research relied on breakthroughs - исследование опиралось на научные открытия
+mainstay - главная опора
+to recognize - распознавать
+breed of dog  - порода собаки
+to apply this approach - применить этот подход
+until now - до сих пор
+time-consuming - отнимающий много времени
+to express a decision - выразить решение
+to recruit experts - набрать экспертов
+remarkable - замечательный
+in a relatively short period of time - за относительно короткий промежуток времени
+tens of thousands - десятки тысяч
+outperformed - превзойденный
+to point sth out - указать на
+thereby - тем самым
+trash dump - мусорная свалка
+I fervently /ˈfɜː.vənt.li/ hope - я горячо надеюсь
+to adopt this approach - принять этот подход
+It makes so much sense! - Это имеет большой смысл.
+to explore practical applications - исследовать практическое применение
+usefulness - полезность
+efforts - усилия
+to address an embarrassing issue - решить смущающую проблему
+solely - исключительно
+an array - массив
+to justify - обосновать
+to single out - выделить
+a promising way - многообещающий способ
+to assist - помогать
+applicable - применимый
+to propose - предлагать
+to implement - осуществлять
+to come out of thin air - появиться из ниоткуда
+be stuck with - быть под сильным впечатлением
+sudden insight - внезапное озарение
+accurate - точный
+conscious - сознательный
+be rushed or sloppy - поспешны или небрежны
+The process runs to completion - процесс идет к завершению
+into awareness - в сознании
+breakthrough idea - прорывная идея
+settling for an idea - довольствоваться идеей
+deliberately - намеренно
+fallacy - ошибочно
+to neglect - пренебрегать
+to provide - предоставить
+scrambled image - искаженное изображение
+to press the button - нажать на кнопку
+Overwhelmingly, - подавляющее большинство
+versus - против
+Feeling of anxiety - чувство тревоги
+a soft target date - установленная дата
+the threshold of consciousness - порог сознания
+to lay out - выложить
+genuine - подлинный
+tokens - фишки (герои, которыми ты играешь)
+checkmate - шах и мат
+opponent - противник
+tournament - турнир
+all over the world = worldwide - всемирный
+tile - плитка
+to play all your tiles - сыграть все свои фишки
+to get rid of all your tiles - избавиться от всех фишек
+to roll a dice - бросать кубик
+to move your token along a path - перемещать фишку по траектории
+you’re out - ты проиграл
+take a turn - твоя очередь
+pick a character - выбери персонажа
+move your character - двигай своего персонажа
+to put down - отпустить
+controller - джойстик
+games convention - съезд участников
+to share - делиться с другими
+in-app purchase - покупка в приложении
+to switch from sth to sth - менять с одного на другое
+make better financial sense - финансово выгоднее
+for a special occasion - по особому случаю
+I love hanging out in cafes. - тусить
+on Friday night - вечером в пятницу
+toddler - ребенок от 1 года до 3 лет
+a refreshing change - приятное разнообразие
+play checkers - играть в шашки
+to come down - приехать, припереться
+to acquire points - приобретать очки
+to gain points - набирать очки
+In recent years, there has been a significant increase in the number of high school and university students choosing to pursue degrees in STEM fields – science, technology, engineering, and mathematics – and there are multiple reasons behind this growing trend.
+In recent years, there has been a significant increase in the number of high school and university students choosing to pursue degrees in STEM fields – science, technology, engineering, and mathematics – and there are multiple reasons behind this growing trend.
+To prepare, I'm watching intensive revision videos for each subject – it's a good way to go over the topics quickly. I also write down the key points by hand because it really helps me remember things better.
+By the way, you asked if I started dance classes – honestly, I have no time right now, but I'm trying to at least do some stretching in the mornings.
+Anyway, I hope things are good with you. Let’s Skype sometime and have a catch-up – it’s been far too long since we had a good long chat.
+I have just come back from holiday. I with my friend spent five days in Istanbul – it was so interesting! We were staying in a hotel not far from the city center. The hotel surprised us a bit, it was very small and old, without any service, compared to the hotels in resort towns of Turkey, where I usually went with my family. Despite that, we were happy with the trip, because we walked around all day and only slept in hotel. I really liked that Istanbul consisted of small streets with various stalls. Every day we bought there so delicious freshly squeezed juice! Can you believe that?
+Also, we visited all mosques, I especially enjoyed listening and watching the prayers there – it felt very atmospheric! It was also unusual when five times a day you heard the call to prayer throughout the city. We took a boat trip along the Bosphorus to the Princes Islands. The area there was mountainous, sheep and cows were walking along the road – so colorful!
+I have just come back from holiday. I with my friend spent five days in Istanbul with my friend – it was so interesting! We were stayinged in a hotel not far from the city center. The hotel surprised us a bit, it was very small and old, without any service,; compared to the hotels in the resort towns of Turkey, where I usually went with my family, it was very small and old. Despite that, we were happy with the trip, because we walked around all day and only slept in the hotel. I really liked that Istanbul consisteds of small streets with various stalls. Every day we bought there sosuch delicious freshly squeezed juice there! Can you believe that?
+Also, we visited all the mosques,. I especially enjoyed listening to and watching the prayers there – it felt very atmospheric! It was also unusual when five times a day you heard the call to prayer throughout the city. We took a boat trip along the Bosphorus to the Princes' Islands. The area there was mountainous,; sheep and cows were walking along the road – so colorfuunusual!
+I want to tell you about my first day at work. I started working as administrator at a cottage village. First, my boss showed me houses and what's around. There were 27 houses along the street. Then we went to a separate house for reservations. There he gave me a huge folder with instructions — like what to do in case of a fire. I read it.
+I felt a little uncomfortable and shy on my first day. I tried to remember everything he told me about the houses, and then also a speech for greeting guests and checking them in. At the end of the day he told me to meet the last guest — I was really scared.
+There were also two girls and one guy working with me — two people per shift. One of the girls, who worked there the longest, was rude and closed off. It was hard to talk to her. But the other girl and the guy we were really well. Maybe because we were the same age. We also made a lot of inside jokes together later during working days.
+I want to tell you about my first day at work. I started working as an administrator at a cottage villocal resort and spa plagce. First, my boss showed me hrouses and what's aroundnd the cottages. There were 27 housesof them along the street. Then we went to a separate housplace for reservations. There he gave me a huge folder with instructions — like what to do in case of a fire. I read it.
+I felt a little uncomfortable and shy on my first day. I tried to remember everything he told me about the houscottages, and then I also ahad to memorise the speech for greeting guests and checking them in. At the end of the day he told me to meet the last guest — I was really scared.
+There were also two girls and one guy working with me — two people per shift. One of the girls, who had worked there the longest, was rude and closed off. It was hard to talk tointeract with her. But with the other girl and the guy we weregot on really well. Maybe because we were the same age. We also made a lot of inside jokes together later during working days.
+Following this, begins the production of silk cloth. First, a process starts with a selection a certain number of cocoons. Second, the cocoons are boiled in water. The third stage involves a thread stretch approximately 300 - 900 meters long. Then several threads are twisted together and dyed to form later a weave. (154)
+Following this, begins the production of silk cloth. First, a begins. The process starts with athe selection of a certain number of cocoons. Second, the cocoons are boiled in water. The third stage involves stretching a thread stretch approximately 300 - 900 meters long. Then several threads are twisted together and dyed to form later a weavebe woven later.
+The table illustrates the percentage of consumption in three categories - food and drinks, clothing and footwear, and leisure and education, in five countries in 2002. It is noticeable that most of expenditures are in category of food and drinks, whereas little less in category of clothing and footwear, and the least of leisure and education.
+The table illustrates the percentage of consumption iner spending across three categories -– food and drinks /tobacco, clothing and footwear, and leisure and education, – in five countries in 2002. It is noticeable that most of expenditures are in is in the category of food and drinks, whereas little less in category offollowed by clothing and footwear, and the least ofwith leisure and education receiving the least.
+awful - ужасный
+to save up for sth - накопить на что-то
+neat - аккуратный
+electricity bills - счета за электричество
+be keen on sth - любить что-то
+to train - тренироваться
+to develop a technique - разработать технику
+a long way to go - пройти длинный путь
+do a language exchange - языковой обмен
+skilled - квалифицированный
+make a lot of progress - добиться значительного прогресса
+useless - бесполезный
+to try out - попробовать
+make a bit of challenge - бросить небольшой вызов
+do a lot of damage - нанести небольшой ущерб
+make a mess - устроить беспорядок
+make a speech -  произнести речь
+make a suggestion - сделать предложение
+make arrangements for sth - подготовиться к ч-л
+make a fortune - разбогатеть
+make an effort - приложить усилия
+do research - провести исследование
+do the laundry/ the washing - постирать вещи
+do the washing-up - вымыть посуду
+do your best - сделать все возможное
+main purpose - главная цель
+be completely against sth - полностью против
+spread around - распространиться
+to get back to the basics - вернуться к привычному
+go over sth - повторять
+to have a go at sth - пробовать
+once this course is finished… - когда, как только
+to accept - согласиться
+overnight - мгновенно
+hybrid work models - гибридный формат работы
+a co-working space - коворкинг
+less time-consuming - меньше времени затрачивается
+flute - флейта
+violin  - скрипка
+cello - виолончель
+to win votes in an election - завоевать голоса на выборах
+parenting - воспитание
+What a fix! - вот это проблема!
+be in his/her favour - в пользу
+almost certainly - почти наверняка
+performance-exchanging drugs - допинг
+to be featured - быть представленным на
+to interrupt - прерывать
+founder - основатель
+to expect - ожидать
+flexible working hours - гибкий график работы
+at a particular time - в определенное время
+a practise fire drill - учебная пожарная тревога
+desk - стол рабочий
+formal clothes - официальная одежда
+union member - участник профсоюза
+first aid course - курс оказания первой помощи
+health and safety rules - правила охраны здоровья и безопасности
+take time off - взять отгул
+building site - строительная площадка
+night shifts - ночные смены
+union representative - представитель союза
+strict policy - строгая политика
+casual dress - повседневная одежда
+department store — универмаг
+union member — член профсоюза
+pay rise — повышение зарплаты
+work security — гарантия занятости
+work experience — опыт работы
+sales targets — планы продаж
+health insurance — медицинская страховка
+pension scheme — пенсионная программа
+fashion industry — индустрия моды
+job market — рынок труда
+company car — служебный автомобиль
+lateness policy - политика опозданий
+on the whole - в общем и целом
+work-related issues - рабочие вопросы
+strike - забастовка (рабочих)
+fire/ sack/ dismiss - увольнять
+make sense to do sth - адекватно, разумно ч-л сделать
+have a catch-up - обменяться новостями
+Let’s Facetime sometime. - Давай как-нибудь созвонимся.
+i.e. = that is - то есть
+recognize - ценить
+expand - расширяться
+have a promotion - повышение
+run the whole business - управлять
+struggling - борющийся
+award - награда
+be made redundant - быть сокращенным
+be taken over - быть захваченным (когда одна компания полощает/ выкупает другую)
+apparently - вероятно
+admin system - админ. система
+during a dig - во время раскопок
+to conduct an investigation - провести расследование
+to require - требовать
+main national highway - главная национальная магистраль
+to get us thinking - заставить нас задуматься
+under the rule - в соответствии с правилом
+grave - могила
+few clues - несколько подсказок
+a powerhouse - электростанция
+to seek - искать
+precious leads - драгоценные зацепки
+subtle - тонкий
+in close proximity - на близком расстоянии
+farther and farther from - дальше и дальше от
+beads - бусы
+a sword - меч
+a silver button - серебряная пуговица
+a merchant - торговец
+to support - поддерживать
+eventually - в конце концов
+tremendous - огромный
+to unveil the truth - открывать правду
+considerable significance - значительное значение
+surely - несомненно
+to expand - расширять
+responsible - ответственный
+the features - особенности
+folds in the tissue - складки на ткани
+surface - поверхность
+brain cells - клетки мозга
+skull - череп
+to fulfill - выполнять
+to emerge - появляться
+sequence - последовательность
+essential - существенный
+to amplify - усиливать
+a ferret - хорек
+smooth - гладкий
+to replicate - копировать
+to lend a lot of weight - придавать большое значение
+predominant effect - преобладающий эффект
+a contributor - участник
+intellectual disability - умственная отсталость
+take out a mortgage - взять ипотеку
+retire - выйти на пенсию
+retirement - пенсия (не деньги)
+mature - зрелый, взрослый, осознанный
+guide - направлять
+perspective - точка зрения, взгляд на что-то
+facility - объект
+to restrict - ограничивать
+strengthened - укрепленный
+temporarily - временно
+wheelchair - инвалидная коляска
+nursery - ясли
+leather - кожа
+restriction - ограничение
+marsh - болото
+drain - осушать
+poverty - бедность
+fair - справедливый
+rival - соперник
+extensive - обширный
+to squeeze - сжимать
+gain - выгода
+stroke - удар
+spine - позвоночник
+to enable - включить
+budding - многообещающий
+contribution - вклад
+velocity - скорость
+to pull out - вытаскивать
+unobtrusive - ненавязчивый
+cough - кашель
+remarkably - замечательно
+arguably - вероятно
+endurance - выносливость
+to replicate - копировать
+onward - далее
+invasion - вторжение
+prosperous - процветающий
+merchant - торговец
+money-lender - кредитор
+accommodation - размещение
+tenant - арендатор
+compound annual rate - совокупная годовая ставка
+to tempt - искушать
+explosion - взрыв
+and so forth - и так далее
+clearly labelled - с четким обозначением
+cavern - пещера
+paint splash - брызги красок
+refreshment - перерыв на отдых
+to make seat reservation - забронировать место
+fares - тарифы
+acclaimed - признанный
+end of term - окончание срока
+in the meantime - тем временем
+hoof - копыто
+wheel - колесо
+tension - напряжение
+sounds effects - звуковые эффекты
+Children play hopscotch in the playground - игра классики
+draw a hopscotch grid with chalk - мел
+climb trees - лазать по деревьям
+tree branches - ветви
+to ride scooters - кататься на самокатах
+to cycle - кататься на велосипеде
+around the neighbourhood - по окрестности
+pedestrian street - пешеходная улица
+arrangements - договоренности
+authority - авторитет
+complicated - сложный
+control - контролировать
+entertain - развлекать
+force - заставлять
+manners - манеры
+trouble - неприятности
+watch over - присматривать
+entertainment - развлечения
+resemble - быть похожим, напоминать ч-т
+own - иметь, владеть
+possess - обладать
+contain - содержать
+fit - подходить
+matter - значить
+owe - быть должным
+suit - подходить
+weigh -  весить
+appear - появляться
+doubt - сомневаться
+suppose - предполагать
+broadcasting - трансляция
+content - контент
+registered - зарегистрированный
+settings - настройки
+tool - инструмент
+failure - неудача
+encourage - побуждать
+quit - уходить
+circumstances - обстоятельства
+narrowcast - узконаправленный
+auto deletion - авто удаление
+reveal - раскрывать (тайну)
+ceases to exist - перестает существовать
+aware  - осведомленный
+self-censorship - самоцензура
+anxiety - тревожность
+addicted to - зависимый от
+unreachable - недостижимый
+despite - несмотря на
+advertisers - рекламодатели
+in a rush - в спешке
+to catch up - пообщаться, обменяться новостями
+sorry to interrupt you - извините, что перебиваю
+to rush off like this - так спешно уйти
+I‘ve got to go. - Мне пора идти.
+I need to get going. - Мне пора выдвигаться.
+My bus is about to leave. - Мой автобус вот-вот уйдёт.
+I have an early start tomorrow. - Мне завтра рано вставать.
+incredible - невероятный
+scenery - пейзаж, природа
+cave - пещера
+sunbathe - загорать
+climb the steep cliffs - взбираться на крутые скалы
+nature reserve - природный заповедник
+crab-eating birds - птицы, питающиеся крабами
+kayak on the river - сплав на байдарке
+temple - храм
+medieval - средневековый
+ancient remains - древние останки/ руины (часто городов/ зданий)
+ancient cities -  древние города
+ancient temples - древние храмы
+guided tour - экскурсия с гидом
+coach tour - автобусная экскурсия
+walking tour - пешеходная экскурсия
+valley - долина
+surrounding landscape - окружающая природа/ пейзаж
+steep path - крутая тропа
+steep hill - крутой холм
+steep cliff - крутой утес
+an amazing landscape - удивительный ландшафт
+zip wire across a waterfall -  спускаться на тарзанке над водопадом
+night market - ночной рынок
+an elephant reserve - заповедник слонов
+medieval walls - средневековые стены
+raft down a river - сплавляться по реке
+fortnight - 2 недели
+actually - вообще-то
+as long as - до тех пор пока, если
+youth hostel - молодежный хостел
+for a change - для разнообразия
+dam - дамба, плотина
+mosque - мечеть
+bungee jumping - прыжки с тарзанки
+global birth rate — мировой уровень рождаемости
+at risk — под угрозой
+a lot of research — много исследований
+cause — вызывать / являться причиной чего-либо
+invest billions — вложили миллиарды
+can't predict — нельзя предсказать
+invest more in exploring — вложить больше в изучение
+developing solar power — развитие солнечной энергетики
+find a cure for Alzheimer's — найти лекарство от болезни Альцгеймера
+cancer cells — раковые клеток
+climate change — изменение климата
+future earthquakes — будущие землетрясения
+how we will be affected by climate change — как изменение климата повлияет на нас
+identify genes — идентифицировать гены
+new sources of energy — новые источники энергии
+to fall steadily — неуклонно снижаться
+to increase dramatically — резко расти
+the bottom of the oceans — дно океанов
+run out of oil and gas — истощение запасов нефти и газа
+a cure - лекарство
+a clean fuel - чистое топливо
+so far - пока что
+concern - беспокойство
+victim - жертва
+to run a business - управлять бизнесом
+pharmacy - аптека
+polite - вежливый
+to appreciate - ценить
+to persuade - убеждать
+to spoil - портить
+complaints from - жалобы от
+anger grows - гнев растет
+to retire - уйти на пенсию
+participate in - участвовать в
+comment on - комментировать
+congratulate on - поздравлять с
+refer to - ссылаться на
+respond to - отвечать на
+contribute to - вносить вклад в
+approve of - одобрять
+consist of - состоять из
+suffer from - страдать от
+ways of greeting people - способы приветствия
+to register with the police -  зарегистрироваться в полиции
+short-term study visa - краткосрочная учебная виза
+to be aware of sth - быть в курсе
+an ambulance - скорая помощь
+an emergency - чрезвычайная ситуация
+see a doctor with/without an appointment - по предварительной записи
+contactless credit card - бесконтактная кредитная карта
+to push it down on the machine - приложить к автомату
+to enter university - поступить
+to shake hands - пожимать руки
+to kiss sb on the cheek - поцеловать в щеку
+to give each other a hug - обнимать
+obligation - обязательство
+permission - разрешение
+be required to -  необходимо (абсолютное обязательство)
+be not required to - не обязательно
+be supposed to - положено (слабое обязательство)
+be not supposed to - не положено (слабое обязательство)
+ought to - слабое обязательство
+be allowed to - разрешение
+be not allowed to - нет разрешения
+a rule you have broken - нарушенное правило
+against the law - противозаконно
+the Tube - метро (в Лондоне)
+to sing verses of the national anthem - спеть куплеты государственного гимна
+to access healthcare - получить доступ к мед обслуживанию
+to swear in public - ругаться на публике
+to pay a fine - платить штраф
+to split the bill - делить счет
+to let everyone off the train - выпустить всех из поезда
+to respect privacy - уважать частную жизнь
+to bring the price down - снизить цену
+to hold hands in public - держаться за руки на публике
+to blow your nose in public - сморкаться на публике
+to buy sth in return - оплатить в следующий раз (для другого)
+a charge for tap water - плата за воду из-под крана
+truthful - правдивый
+to claim - заявлять
+to go on to - перейти к
+to emphasise - подчеркнуть
+obligation - обязательство
+permission - разрешение
+customs - таможня
+to go backwards and forwards between Moscow and Kirov - ездить туда-сюда между городами
+for quite a while - довольно долгое время
+I kind of regret it - Я как бы сожалею об этом.
+uncommon for people - необычно для людей
+relief - облегчение
+to refuse to get out of bed - отказываться вставать с постели
+to have a role in society - играть определенную роль в обществе
+to make a wish - загадать желание
+a lid - крышка
+stuff - материал
+a steamer - пароварка
+it stands for - это означает/ расшифровывается
+Does that make sense? - Это имеет смысл? Это понятно?
+to vote for - голосовать за
+corkscrew - штопор
+basement - подвал
+to give something up - отказаться от чего-либо
+renewable - возобновляемый
+to push for change - добиваться перемен
+to work on - работать над
+spot - пятно
+gold mine - золотой рудник
+go sightseeing - смотреть достопримечательности
+flavours - вкусовые добавки
+frankly speaking - откровенно говоря
+seed - семя
+gooseberry - крыжовник
+tangerine trees - мандариновые деревья
+cultivator - культиватор
+weed remover - средство для удаления сорняков
+appliance - прибор
+honour - честь
+bitterly - горько
+wealthy - состоятельный
+dependants - зависимые от тебя люди (иждивенцы)
+tragedies - трагедии
+at the dawn of - на заре (чего-то)
+rigorous - строгий
+tremendous - потрясающий
+durable - долговечный
+apprenticeship - ученичество, обучение рабочей профессии
+exemplify by - служить примером
+pupilage - ученичество
+commitment - приверженность
+curriculum - учебный план
+monk - монах
+veiled up - завуалированный
+dispute - спор
+to gain - получить
+ecclesiastical - церковный
+secular - светский
+to obey orders - подчиняться приказам
+independent bodies - независимые органы
+to express your ideals - выражать свои идеалы
+enormous - огромный
+devotedly - преданно
+outrageous - возмутительный
+to reach an agreement - достичь соглашения
+to get rid of sth - избавиться от
+observant - наблюдательный
+to take into account - принимать во внимание
+to come into existence - появиться на свет
+destination - пункт назначения
+alongside - рядом с, вместе с
+spare ticket - запасной билет
+straightaway - сразу же
+to rush out - выбежать из
+ceiling - потолок
+tray - поднос
+to trip over - споткнуться об
+be cross - быть сердитым
+an ugly cover - уродливая обложка
+scratch - царапина
+elbow - локоть
+to lift up - подняться
+to flow out - вытекать наружу
+afterwards - после этого
+to borrow a car - взять на прокат машину
+ladder - лестница (по типу стремянки)
+stairs - лестница (как в многоквартирном доме)
+steps - ступени
+tap on - нажать на
+to press - давить
+to mix up - перемешать, смешать
+to slip - поскользнуться
+to turn up - появиться
+to install - устанавливать
+to tick - отметить галочкой
+to charge - заряжать
+to spill - проливать
+refund - возврат денег
+wheel - колесо
+plumber - сантехник
+fix a water pipe - чинить водопроводную трубу
+clog - засор
+crack - трещина
+stain - пятно
+He might trip over something. - Он может обо что-то споткнуться.
+mower - косилка
+a person is mowing a lawn - человек подстригает газон
+cone - шишка
+run sth over - переехать через что-то
+anthill - муравейник
+insect - насекомое
+like a hedgehog or frog - еж/лягушка
+the mower could roll over foot/ leg - газономашинка может переехать через ногу
+flowerbed - цветочная клумба
+misspell - ошибиться в написании ч-л
+recipient - получатель
+to pick smt up - подобрать ч-л (с земли)
+to bend down - нагнуться
+burst - лопнуть
+kidnapping - похищение человека
+blackmail - шантаж
+bribery - взяточничество
+burglary - кража со взломом
+drug dealing - торговля наркотиками
+fraud - мошенничество
+hacking - взлом
+hijacking - угон самолета
+mugging - уличный грабеж
+murder - убийство
+rape - изнасилование
+robbery - ограбление
+smuggling - контрабанда
+stalking - преследование
+terrorism - терроризм
+theft - кража
+vandalism - вандализм
+to shoot someone dead - застрелить кого-то
+armed - вооруженный
+throw paint on sth - облить краской
+to transfer money - переводить деньги
+bomb exploded - бомба взорвалась
+to hold out - сопротивляться
+attack - нападение
+gang - банда
+robber - грабитель
+thieve - вор
+trial - судебный процесс
+victim - жертва
+witness - свидетель
+to arrest - арестовать
+to break into - проникнуть
+to claim - заявлять
+to free - освободить
+to get away - скрыться
+jewellery worth - ювелирка на сумму
+badly hurt - тяжело ранен
+emergency services - службы ЧС
+jail - тюрьма
+to lock sb - запереть
+cycle lane - велодорожка
+cubs - детеныши
+to pay off your debt - выплатить долг
+to sort sth out - уладить
+gears - шестеренки
+money-back guarantee - гарантия возврата денег
+deal - сделка
+fault - неисправность
+to turn up - появляться
+to take sth back - вернуть
+to exchange - обменять
+loan - кредит
+to crack - взломать/решить проблему
+overcharge - завысить цену
+undercooked - недоваренный
+underpaid - низкооплачиваемый
+overpaid - переплаченный
+underdeveloped - слаборазвитый
+overused - переиспользованный
+underachieve - не добиваться успеха
+overestimate - переоценивать
+underestimate - недооценивать
+She looks defensive. - Она выглядит так, будто защищается.
+frown - хмуриться
+a mortgage - ипотека
+receipt - чек (о покупке)
+It was a final sale item. - Эта вещь продавалась по акции “финальная цена”.
+non-refundable items - товары, не подлежащие возврату
+to keep sb satisfied - сохранить удовлетворенность
+It doesn’t seem to matter much - не иметь большого значения
+disastrous - губительный
+incredibly well - невероятно хорошо
+to set off for London - отправиться в
+a tough job - тяжелая работа
+spectacular - впечатляющий
+cliff - утес
+valley - долина
+to charge up - заряжать
+adventure - приключение
+stunning - ошеломляющий
+scramble - карабкаться
+in the shape of - в форме чего-то
+spacious - просторный
+to peer at - присматриваться к
+essential - важный
+extraordinary - экстраординарный
+boiling weather - очень жаркая погода
+exhausted - измученный`;
 
 const parse = txt => txt.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
   const i = l.search(/\s[-–—]\s/); if(i<0) return null;
